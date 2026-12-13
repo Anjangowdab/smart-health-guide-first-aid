@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Health Guide – First Aid and Doctor Assistance System</title>
+  <meta name="description" content="A modern, responsive, educational healthcare guidance system for students and hostel residents. Learn basic first aid, interact with decision trees, and understand when to consult a doctor.">
+  <meta name="theme-color" content="#0b1210">
+  <meta name="color-scheme" content="dark">
+  
+  <!-- Website Icon (Favicon & App Icon) -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23047857'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='16' fill='url(%23g)'/%3E%3Crect x='26.5' y='15' width='11' height='34' rx='3.5' fill='%23fff'/%3E%3Crect x='15' y='26.5' width='34' height='11' rx='3.5' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            healing: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen relative dark-theme">
+
+  <!-- Neat Healthcare Decorative Background Orbs & Medical Grid -->
+  <div class="decorative-bg-layer no-print" aria-hidden="true">
+    <div class="deco-medical-grid"></div>
+    <div class="deco-orb deco-orb-emerald"></div>
+    <div class="deco-orb deco-orb-green"></div>
+    <div class="deco-orb deco-orb-teal"></div>
+  </div>
+
+  <!-- Printable Header (Only visible on paper / PDF print) -->
+  <div class="print-header hidden">
+    <h1 style="font-size: 20pt; font-weight: bold; color: #059669; margin-bottom: 4px;">Smart Health Guide – First Aid Instructions</h1>
+    <p style="font-size: 11pt; color: #475569;">Educational First-Aid Cheat-Sheet for Students & Hostel Residents • Verified Sources (WHO / NHS / MedlinePlus)</p>
+    <p style="font-size: 9pt; color: #dc2626; font-weight: bold; margin-top: 4px;">Emergency in India: Call 112. Ambulance 108 availability varies by location.</p>
+  </div>
+
+  <!-- Top Educational Disclaimer Notification Bar -->
+  <div class="relative z-40 bg-gradient-to-r from-emerald-900 via-teal-800 to-emerald-900 text-white text-xs sm:text-sm py-2 px-4 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center bg-white/20 rounded-full w-5 h-5 text-[11px] font-bold">ℹ️</span>
+        <span class="font-medium">Educational Learning Aid:</span>
+        <span class="text-emerald-100 hidden sm:inline">This portal provides basic first-aid education. It is not a medical diagnosis or prescription system.</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#emergency" class="inline-flex items-center gap-1 font-semibold text-white bg-red-600 hover:bg-red-700 px-2.5 py-0.5 rounded-full text-xs shadow-sm transition">
+          <i class="fa-solid fa-phone-volume animate-pulse"></i> SOS: 112
+        </a>
+        <span id="service-status" class="text-emerald-100 text-[11px]" role="status" aria-live="polite">Connecting to health service…</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-600 to-healing-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-notes-medical text-xl"></i>
+          </div>
+          <div>
+            <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-brand-700 to-healing-600 bg-clip-text text-transparent">Smart Health Guide</span>
+            <span class="block text-[11px] font-semibold text-slate-500 tracking-wide uppercase">Campus & Hostel First Aid</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-1 xl:gap-2">
+          <a href="#home" id="nav-link-home" class="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-brand-600 rounded-lg hover:bg-brand-50 transition">Home</a>
+          <a href="#first-aid" id="nav-link-firstaid" class="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-brand-600 rounded-lg hover:bg-brand-50 transition">First Aid Guide</a>
+          <a href="#symptom-checker" id="nav-link-checker" class="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-brand-600 rounded-lg hover:bg-brand-50 transition">Symptom Checker</a>
+          <a href="#ai-classifier" id="nav-link-ai" class="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-brand-600 rounded-lg hover:bg-brand-50 transition">
+            <span class="flex items-center gap-1.5">
+              <span>AI Classifier</span>
+              <span class="text-[10px] bg-brand-100 text-brand-700 px-1.5 py-0.5 rounded-full font-bold">ML</span>
+            </span>
+          </a>
+          <a href="#emergency" id="nav-link-emergency" class="px-3 py-2 text-sm font-semibold text-red-600 hover:text-red-700 rounded-lg hover:bg-red-50 transition">
+            <i class="fa-solid fa-triangle-exclamation mr-1 text-xs"></i> <span>Emergency</span>
+          </a>
+          <a href="#nearby-hospitals" id="nav-link-hospitals" class="px-3 py-2 text-sm font-semibold text-teal-700 hover:text-teal-800 rounded-lg hover:bg-teal-50 transition flex items-center gap-1">
+            <i class="fa-solid fa-hospital text-teal-600 text-xs"></i> <span>Hospitals</span>
+          </a>
+          <a href="#kit-checklist" id="nav-link-kit" class="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-brand-600 rounded-lg hover:bg-brand-50 transition">Hostel Kit</a>
+          <a href="#about" id="nav-link-about" class="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-brand-600 rounded-lg hover:bg-brand-50 transition">About Us</a>
+        </nav>
+
+        <!-- Right Quick Action -->
+        <div class="hidden sm:flex items-center gap-2">
+          <!-- Presentation Slide Deck Button -->
+          <a href="presentation.html" class="hidden 2xl:flex px-3 py-2 text-xs font-bold text-white bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 rounded-xl shadow-sm transition items-center gap-1.5" title="View Project Slide Deck Presentation">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <span>Presentation</span>
+          </a>
+
+          <!-- Language Selector Dropdown -->
+          <div class="relative inline-block text-left" id="lang-selector-container">
+            <button 
+              type="button" 
+              id="lang-menu-btn" 
+              onclick="event.stopPropagation(); toggleLangDropdown()" 
+              class="px-3 py-2 text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 rounded-xl border border-slate-200 transition flex items-center gap-1.5 shadow-sm"
+              aria-label="Select Language"
+            >
+              <i class="fa-solid fa-globe text-brand-600"></i>
+              <span id="current-lang-label">English</span>
+              <i class="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
+            </button>
+            <div id="lang-dropdown" class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-white shadow-2xl border border-slate-200 py-1.5 z-50">
+              <button type="button" onclick="event.stopPropagation(); changeLanguage('en')" class="w-full text-left px-3.5 py-2.5 text-xs font-bold hover:bg-brand-50 hover:text-brand-700 text-slate-800 flex items-center justify-between transition">
+                <span>English</span> <span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-500 font-semibold">EN</span>
+              </button>
+              <button type="button" onclick="event.stopPropagation(); changeLanguage('hi')" class="w-full text-left px-3.5 py-2.5 text-xs font-bold hover:bg-brand-50 hover:text-brand-700 text-slate-800 flex items-center justify-between transition">
+                <span>हिंदी (Hindi)</span> <span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-500 font-semibold">HI</span>
+              </button>
+              <button type="button" onclick="event.stopPropagation(); changeLanguage('te')" class="w-full text-left px-3.5 py-2.5 text-xs font-bold hover:bg-brand-50 hover:text-brand-700 text-slate-800 flex items-center justify-between transition">
+                <span>తెలుగు (Telugu)</span> <span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-500 font-semibold">TE</span>
+              </button>
+              <button type="button" onclick="event.stopPropagation(); changeLanguage('ta')" class="w-full text-left px-3.5 py-2.5 text-xs font-bold hover:bg-brand-50 hover:text-brand-700 text-slate-800 flex items-center justify-between transition">
+                <span>தமிழ் (Tamil)</span> <span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-500 font-semibold">TA</span>
+              </button>
+              <button type="button" onclick="event.stopPropagation(); changeLanguage('kn')" class="w-full text-left px-3.5 py-2.5 text-xs font-bold hover:bg-brand-50 hover:text-brand-700 text-slate-800 flex items-center justify-between transition">
+                <span>ಕನ್ನಡ (Kannada)</span> <span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-500 font-semibold">KN</span>
+              </button>
+            </div>
+          </div>
+
+          <button onclick="window.print()" class="hidden 2xl:flex px-3 py-2 text-xs font-semibold text-slate-600 hover:text-brand-700 hover:bg-slate-100 rounded-xl border border-slate-200 transition items-center gap-1.5" title="Print instructions">
+            <i class="fa-solid fa-print"></i> <span id="nav-btn-print">Print</span>
+          </button>
+          <a href="#emergency" class="px-4 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 rounded-xl shadow-md shadow-red-500/20 transition flex items-center gap-2 pulse-emergency">
+            <i class="fa-solid fa-phone"></i> <span id="nav-btn-sos">Emergency (112)</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" class="xl:hidden p-2.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Navigation Menu" aria-controls="mobile-menu" aria-expanded="false">
+          <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+      <!-- Mobile Language Bar -->
+      <div class="p-2.5 bg-slate-50 rounded-2xl border border-slate-200 mb-2">
+        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wide block mb-1.5 flex items-center gap-1">
+          <i class="fa-solid fa-globe text-brand-600"></i> Select Language / భాష / भाषा:
+        </span>
+        <div class="grid grid-cols-3 gap-1.5 text-center">
+          <button type="button" onclick="changeLanguage('en')" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:bg-brand-50 hover:text-brand-700">English</button>
+          <button type="button" onclick="changeLanguage('hi')" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:bg-brand-50 hover:text-brand-700">हिंदी</button>
+          <button type="button" onclick="changeLanguage('te')" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:bg-brand-50 hover:text-brand-700">తెలుగు</button>
+          <button type="button" onclick="changeLanguage('ta')" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:bg-brand-50 hover:text-brand-700">தமிழ்</button>
+          <button type="button" onclick="changeLanguage('kn')" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:bg-brand-50 hover:text-brand-700">ಕನ್ನಡ</button>
+        </div>
+      </div>
+
+      <a href="#home" class="mobile-link block px-3 py-2.5 text-base font-semibold text-slate-800 hover:bg-brand-50 hover:text-brand-600 rounded-xl" id="mob-nav-home">Home</a>
+      <a href="#first-aid" class="mobile-link block px-3 py-2.5 text-base font-semibold text-slate-800 hover:bg-brand-50 hover:text-brand-600 rounded-xl" id="mob-nav-firstaid">First Aid Guide (8 Problems)</a>
+      <a href="#symptom-checker" class="mobile-link block px-3 py-2.5 text-base font-semibold text-slate-800 hover:bg-brand-50 hover:text-brand-600 rounded-xl" id="mob-nav-checker">Interactive Symptom Checker</a>
+      <a href="#ai-classifier" class="mobile-link block px-3 py-2.5 text-base font-semibold text-slate-800 hover:bg-brand-50 hover:text-brand-600 rounded-xl" id="mob-nav-ai">AI Symptom Classifier (ML Demo)</a>
+      <a href="#emergency" class="mobile-link block px-3 py-2.5 text-base font-bold text-red-600 hover:bg-red-50 rounded-xl" id="mob-nav-emergency">Emergency Guide & Dialer (112)</a>
+      <a href="#nearby-hospitals" class="mobile-link block px-3 py-2.5 text-base font-semibold text-teal-700 hover:bg-teal-50 rounded-xl flex items-center gap-2" id="mob-nav-hospitals">
+        <i class="fa-solid fa-hospital text-teal-600"></i> Hospital Directory
+      </a>
+      <a href="#kit-checklist" class="mobile-link block px-3 py-2.5 text-base font-semibold text-slate-800 hover:bg-brand-50 rounded-xl" id="mob-nav-kit">Hostel First Aid Kit Checklist</a>
+      <a href="presentation.html" class="mobile-link block px-3 py-2.5 text-base font-bold text-indigo-700 bg-indigo-50 rounded-xl flex items-center gap-2">
+        <i class="fa-solid fa-chalkboard-user text-indigo-600"></i> Project Presentation Slide Deck
+      </a>
+      <a href="#about" class="mobile-link block px-3 py-2.5 text-base font-semibold text-slate-800 hover:bg-brand-50 rounded-xl" id="mob-nav-about">About Us & Sources</a>
+      <div class="pt-2 flex gap-2">
+        <button onclick="window.print()" class="w-1/2 py-2.5 text-xs font-semibold text-slate-700 bg-slate-100 rounded-xl border border-slate-200">
+          <i class="fa-solid fa-print mr-1"></i> Print
+        </button>
+        <a href="tel:112" class="w-1/2 py-2.5 text-xs font-bold text-center text-white bg-red-600 rounded-xl">
+          <i class="fa-solid fa-phone mr-1"></i> Dial 112
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="flex-grow relative z-10">
+
+    <!-- 1. Hero Section -->
+    <section id="home" class="relative overflow-hidden pt-12 pb-20 bg-gradient-to-b from-white/80 via-brand-50/45 to-transparent border-b border-slate-200/70 backdrop-blur-[2px]">
+      <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(14,165,233,0.16),rgba(16,185,129,0.06),transparent)]"></div>
+      <!-- Subtle Decorative Healthcare Icons & ECG Wave Accent -->
+      <div class="pointer-events-none select-none absolute inset-0 -z-10 overflow-hidden opacity-35" aria-hidden="true">
+        <i class="fa-solid fa-heart-pulse text-brand-300/60 text-6xl absolute top-8 left-8 rotate-[-12deg] hidden md:block"></i>
+        <i class="fa-solid fa-kit-medical text-healing-300/60 text-6xl absolute top-14 right-10 rotate-[12deg] hidden md:block"></i>
+        <i class="fa-solid fa-stethoscope text-sky-200/70 text-7xl absolute bottom-12 left-16 rotate-[8deg] hidden lg:block"></i>
+        <i class="fa-solid fa-shield-heart text-teal-200/70 text-7xl absolute bottom-16 right-16 rotate-[-10deg] hidden lg:block"></i>
+        <svg class="absolute bottom-0 left-0 right-0 w-full h-16 text-brand-400/20" preserveAspectRatio="none" viewBox="0 0 1200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 55 H360 L385 55 L400 28 L415 68 L432 14 L448 64 L462 42 L480 55 H740 L765 55 L780 30 L795 66 L810 18 L825 60 L840 46 L855 55 H1200" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+          
+          <!-- Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100/80 border border-brand-200 text-brand-800 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
+            <span class="flex h-2 w-2 rounded-full bg-healing-500 animate-ping"></span>
+            <span>Healthcare Learning Portal for Students & Hostel Residents</span>
+          </div>
+
+          <!-- Main Heading -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
+            Your Smart Guide to <br>
+            <span class="bg-gradient-to-r from-brand-600 via-sky-600 to-healing-600 bg-clip-text text-transparent">Basic First Aid</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-lg sm:text-xl text-slate-600 font-normal leading-relaxed mb-8 max-w-2xl mx-auto">
+            Understand common health problems, learn basic first aid and know when to seek medical help.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+            <a href="#first-aid" id="hero-btn-explore" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-base shadow-lg shadow-brand-600/25 transition-all transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-book-medical text-lg"></i>
+              <span>Explore First Aid</span>
+            </a>
+            <a href="#symptom-checker" id="hero-btn-check" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white hover:bg-healing-50 text-healing-700 border-2 border-healing-600 font-bold text-base shadow-md transition-all transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-stethoscope text-lg"></i>
+              <span>Check Symptoms</span>
+            </a>
+            <a href="#emergency" id="hero-btn-emergency" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-base border border-rose-300 transition">
+              <i class="fa-solid fa-truck-medical text-red-600"></i>
+              <span>Emergency SOS</span>
+            </a>
+          </div>
+
+          <!-- Interactive Instant Search Bar -->
+          <div id="hero-search-wrapper" class="relative max-w-2xl mx-auto">
+            <div class="relative flex items-center shadow-lg rounded-2xl bg-white border-2 border-slate-200 focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-100 transition-all">
+              <span class="pl-4 pr-1 text-brand-600 flex items-center">
+                <i class="fa-solid fa-magnifying-glass text-lg"></i>
+              </span>
+              <input 
+                type="text" 
+                id="search-input" 
+                placeholder="Search any health problem (e.g. burn, paper cut, fever, sprain, nosebleed)..."
+                class="w-full py-4 pl-2 pr-52 rounded-2xl text-slate-800 placeholder-slate-400 text-sm sm:text-base focus:outline-none"
+                autocomplete="off"
+                aria-controls="search-feedback"
+                aria-expanded="false"
+              >
+              <div class="absolute right-2 flex items-center gap-1.5">
+                <button
+                  type="button"
+                  id="search-voice-btn"
+                  onclick="startInlineSpeechRecognition('search-input')"
+                  aria-label="Search by voice"
+                  aria-describedby="search-voice-disclaimer"
+                  aria-pressed="false"
+                  title="Search by voice"
+                  class="w-9 h-9 rounded-xl text-slate-500 hover:text-brand-700 hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 transition"
+                >
+                  <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+                </button>
+                <button 
+                  id="search-clear-btn" 
+                  type="button"
+                  class="hidden px-2.5 py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition"
+                >
+                  Clear
+                </button>
+                <button 
+                  type="button" 
+                  onclick="triggerHeroSearch()" 
+                  aria-label="Show matching first-aid guides"
+                  class="px-3.5 py-2 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-xl transition flex items-center gap-1.5 shadow-sm"
+                  title="Search Health Guide"
+                >
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <span class="hidden sm:inline">Search</span>
+                </button>
+              </div>
+            </div>
+            <div id="search-feedback" class="hidden absolute left-0 right-0 top-full z-30 mt-2 text-left" role="region" aria-label="Search results" aria-live="polite"></div>
+            <p id="search-voice-status" class="min-h-4 text-left text-xs text-amber-700" role="status" aria-live="polite"></p>
+            <p id="search-voice-disclaimer" class="mt-1 text-left text-[11px] text-slate-500">Voice recognition uses your browser's speech service and privacy settings.</p>
+          </div>
+
+        </div>
+
+        <!-- Trust & Educational Metric Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 max-w-5xl mx-auto">
+          
+          <button type="button" data-feature="first-aid" aria-controls="feature-quick-picks" aria-expanded="false" class="feature-option bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4 text-left">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl flex-shrink-0">
+              <i class="fa-solid fa-kit-medical"></i>
+            </div>
+            <div>
+              <div class="text-xl font-bold text-slate-900">8 Problems</div>
+              <div class="text-xs text-slate-500">Comprehensive Guides</div>
+            </div>
+             <i class="fa-solid fa-arrow-up-right-from-square feature-option-arrow ml-auto text-xs text-slate-400" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" data-feature="decision-tree" aria-controls="feature-quick-picks" aria-expanded="false" class="feature-option bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4 text-left">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0">
+              <i class="fa-solid fa-diagram-project"></i>
+            </div>
+            <div>
+              <div class="text-xl font-bold text-slate-900">Decision Tree</div>
+              <div class="text-xs text-slate-500">Interactive Triage</div>
+            </div>
+             <i class="fa-solid fa-arrow-up-right-from-square feature-option-arrow ml-auto text-xs text-slate-400" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" data-feature="ml-classifier" aria-controls="feature-quick-picks" aria-expanded="false" class="feature-option bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4 text-left">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl flex-shrink-0">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <div>
+              <div class="text-xl font-bold text-slate-900">ML Classifier</div>
+              <div class="text-xs text-slate-500">Model Match · Not a Diagnosis</div>
+            </div>
+             <i class="fa-solid fa-arrow-up-right-from-square feature-option-arrow ml-auto text-xs text-slate-400" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" data-feature="sources" aria-controls="feature-quick-picks" aria-expanded="false" class="feature-option bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4 text-left">
+            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl flex-shrink-0">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+              <div class="text-xl font-bold text-slate-900">WHO & NHS</div>
+              <div class="text-xs text-slate-500">Verified Evidence Base</div>
+            </div>
+             <i class="fa-solid fa-arrow-up-right-from-square feature-option-arrow ml-auto text-xs text-slate-400" aria-hidden="true"></i>
+          </button>
+
+        </div>
+
+        <div id="feature-quick-picks" class="feature-quick-picks hidden mt-5" role="region" aria-label="Related options" aria-live="polite" aria-hidden="true">
+          <div id="feature-quick-picks-content"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Voice-Based First Aid Assistant Section -->
+    <section id="voice-assistant" hidden class="py-16 sm:py-20 bg-gradient-to-b from-white/55 via-teal-50/35 to-white/65 border-b border-slate-200/70 backdrop-blur-[2px]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <div class="text-center mb-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-microphone-lines text-teal-600"></i> Hands-Free First Aid
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Voice-Based First Aid Assistant
+          </h2>
+          <p class="mt-2 text-base text-slate-600 max-w-xl mx-auto">
+            Injured hands or urgent emergency? Speak your symptoms hands-free and listen to step-by-step verified first-aid guidance.
+          </p>
+        </div>
+
+        <!-- Voice Console Container Card -->
+        <div class="bg-white rounded-3xl shadow-xl border border-teal-100 p-6 sm:p-10 relative overflow-hidden">
+          
+          <!-- Subtle Top Decorative Glow -->
+          <div class="absolute -top-24 -right-24 w-48 h-48 bg-teal-400/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-brand-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <!-- Central Voice Hub -->
+          <div class="flex flex-col items-center text-center mb-8">
+            
+            <!-- Animated Visualizer Waves -->
+            <div id="voice-wave-container" class="flex items-center justify-center gap-1.5 h-10 mb-3">
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+            </div>
+
+            <!-- Big Round Mic Button -->
+            <button 
+              id="main-voice-mic-btn" 
+              type="button"
+              onclick="toggleSpeechRecognition()" 
+              class="w-24 h-24 rounded-full bg-gradient-to-tr from-brand-600 to-teal-500 hover:from-brand-700 hover:to-teal-600 text-white flex items-center justify-center text-3xl shadow-xl shadow-teal-500/25 transition-all transform hover:scale-105 active:scale-95 focus:outline-none"
+              title="Click to start or stop voice input"
+            >
+              <i class="fa-solid fa-microphone" id="main-mic-icon"></i>
+            </button>
+
+            <!-- Live Status Pill -->
+            <div class="mt-4">
+              <span id="voice-status-pill" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold transition-all">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-400" id="voice-status-dot"></span>
+                <span id="voice-status-text">Click microphone to speak</span>
+              </span>
+            </div>
+
+          </div>
+
+          <!-- Live Transcript Card -->
+          <div class="mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wide mb-1.5">
+              <span><i class="fa-solid fa-comment-dots text-brand-600 mr-1"></i> You Said:</span>
+              <span id="voice-speech-api-status" class="text-[11px] font-normal text-slate-400">Web Speech API Ready</span>
+            </div>
+            <p id="voice-transcript-text" class="text-sm sm:text-base font-semibold text-slate-800 min-h-[1.75rem] italic">
+              "Press the microphone and say something like: 'I burned my finger on a hot kettle' or 'How do I stop a nosebleed?'"
+            </p>
+          </div>
+
+          <!-- Spoken Assistant Response Display -->
+          <div id="voice-response-container" class="hidden mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-teal-50/70 to-blue-50/70 border border-teal-200">
+            
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center text-base" id="voice-result-icon">
+                  <i class="fa-solid fa-stethoscope"></i>
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700" id="voice-result-category">First-Aid Advice</span>
+                  <h4 class="text-lg font-black text-slate-900 leading-snug" id="voice-result-title">First Aid Guidance</h4>
+                </div>
+              </div>
+              <span id="voice-urgency-badge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-teal-100 text-teal-800">
+                Self-Care
+              </span>
+            </div>
+
+            <!-- Response spoken overview -->
+            <p id="voice-result-summary" class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
+              <!-- Summary inserted here -->
+            </p>
+
+            <!-- Step-by-Step Spoken Progress -->
+            <div id="voice-steps-box" class="space-y-2 mb-4">
+              <!-- Steps dynamically highlighted as audio plays -->
+            </div>
+
+            <!-- Voice Reading Controls Bar -->
+            <div class="pt-3 border-t border-teal-200/60 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button type="button" id="btn-voice-read-aloud" onclick="speakCurrentResult()" class="px-3.5 py-1.5 text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                  <i class="fa-solid fa-volume-high"></i> <span id="btn-read-text">Read Aloud</span>
+                </button>
+                <button type="button" id="btn-voice-pause" onclick="pauseOrResumeSpeech()" class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 rounded-xl border border-slate-200 transition flex items-center gap-1">
+                  <i class="fa-solid fa-pause"></i> <span>Pause</span>
+                </button>
+                <button type="button" onclick="stopAllSpeech()" class="px-3 py-1.5 text-xs font-semibold text-red-600 bg-white hover:bg-red-50 rounded-xl border border-red-200 transition flex items-center gap-1">
+                  <i class="fa-solid fa-stop"></i> <span>Stop</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <label for="voice-speed-select" class="text-[11px] font-bold text-slate-500 uppercase">Speed:</label>
+                <select id="voice-speed-select" onchange="updateVoiceSpeed(this.value)" class="text-xs p-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 focus:outline-none">
+                  <option value="0.85">0.85x (Slow & Clear)</option>
+                  <option value="1.0" selected>1.0x (Normal)</option>
+                  <option value="1.2">1.2x (Faster)</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Quick Spoken Scenarios -->
+          <div class="mb-5">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wide block mb-2">
+              <i class="fa-solid fa-bolt text-amber-500 mr-1"></i> Or try saying / tapping:
+            </span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="handleVoiceQuery('I burned my hand on boiling water in hostel')" class="text-xs bg-slate-100 hover:bg-teal-50 hover:text-teal-800 hover:border-teal-300 text-slate-700 px-3 py-1.5 rounded-xl border border-slate-200 transition">
+                🔥 "Hot water kettle burn"
+              </button>
+              <button type="button" onclick="handleVoiceQuery('How to stop a nosebleed')" class="text-xs bg-slate-100 hover:bg-teal-50 hover:text-teal-800 hover:border-teal-300 text-slate-700 px-3 py-1.5 rounded-xl border border-slate-200 transition">
+                🩸 "How to stop nosebleed"
+              </button>
+              <button type="button" onclick="handleVoiceQuery('Paper cut bleeding slightly on finger')" class="text-xs bg-slate-100 hover:bg-teal-50 hover:text-teal-800 hover:border-teal-300 text-slate-700 px-3 py-1.5 rounded-xl border border-slate-200 transition">
+                🩹 "Bleeding cut on finger"
+              </button>
+              <button type="button" onclick="handleVoiceQuery('Twisted my ankle playing sports on campus')" class="text-xs bg-slate-100 hover:bg-teal-50 hover:text-teal-800 hover:border-teal-300 text-slate-700 px-3 py-1.5 rounded-xl border border-slate-200 transition">
+                🦶 "Twisted ankle / sprain"
+              </button>
+              <button type="button" onclick="handleVoiceQuery('What is the emergency helpline number')" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-800 hover:border-rose-400 px-3 py-1.5 rounded-xl border border-rose-200 font-bold transition">
+                🚨 "What is emergency number?"
+              </button>
+              <button type="button" onclick="handleVoiceQuery('My roommate has severe crushing chest pain')" class="text-xs bg-red-100 hover:bg-red-200 text-red-900 hover:border-red-400 px-3 py-1.5 rounded-xl border border-red-300 font-bold transition">
+                ⚠️ "Roommate chest pain"
+              </button>
+            </div>
+          </div>
+
+          <!-- Fallback Text Input (If Mic Unavailable) -->
+          <div class="pt-4 border-t border-slate-200/80 flex items-center gap-2">
+            <input 
+              type="text" 
+              id="voice-fallback-input" 
+              placeholder="Or type voice query here (e.g. bee sting, high fever, nosebleed)..."
+              class="w-full text-xs sm:text-sm p-3 rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-100 outline-none"
+              onkeydown="if(event.key === 'Enter') handleFallbackSubmit()"
+            >
+            <button 
+              type="button" 
+              onclick="handleFallbackSubmit()" 
+              class="px-4 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-sm transition flex-shrink-0 flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-paper-plane"></i>
+              <span class="hidden sm:inline">Ask</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. First Aid Guide – Eight Common Problems Section -->
+    <section id="first-aid" class="py-16 sm:py-20 bg-white/65 backdrop-blur-[2px]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider mb-2">
+              <i class="fa-solid fa-heart-pulse"></i> Essential Campus Health
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              First Aid Guide: 8 Common Problems
+            </h2>
+            <p class="mt-2 text-base text-slate-600 max-w-2xl">
+              Clear, step-by-step instructions for minor injuries and conditions commonly experienced in dorms, classrooms, and sports facilities.
+            </p>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex items-center gap-3 no-print">
+            <button onclick="expandAllFirstAidCards()" class="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+              <i class="fa-solid fa-angles-down mr-1"></i> Expand All
+            </button>
+            <button onclick="collapseAllFirstAidCards()" class="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+              <i class="fa-solid fa-angles-up mr-1"></i> Collapse All
+            </button>
+            <button onclick="printAllFirstAidGuides()" class="px-4 py-2 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-sm transition">
+              <i class="fa-solid fa-print mr-1"></i> Print All Guides
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem Cards Grid (8 Cards) -->
+        <div id="first-aid-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Dynamically populated from JS for 100% interactive responsiveness and instant filtering -->
+        </div>
+
+        <!-- Source Attribution Banner -->
+        <div class="mt-12 p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-lg flex-shrink-0">
+              <i class="fa-solid fa-book-bookmark"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">Medical Knowledge References</h4>
+              <p class="text-xs text-slate-500">First-aid guidance compiled from World Health Organization (WHO), NHS (UK), and MedlinePlus (U.S. National Library of Medicine).</p>
+            </div>
+          </div>
+          <a href="#about" class="text-xs font-bold text-brand-600 hover:text-brand-800 underline flex-shrink-0">
+            View Complete Citations &rarr;
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. Interactive Symptom Checker Section (Decision-Tree Logic) -->
+    <section id="symptom-checker" class="py-16 sm:py-20 bg-slate-50/55 border-t border-b border-slate-200/70 backdrop-blur-[2px]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <div class="text-center mb-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-healing-100 text-healing-800 text-xs font-bold uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-clipboard-question"></i> Interactive Triage Engine
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Interactive Symptom Checker
+          </h2>
+          <p class="mt-2 text-base text-slate-600 max-w-xl mx-auto">
+            Answer a few simple YES/NO questions to receive educational decision-tree guidance and know when to seek medical help.
+          </p>
+        </div>
+
+        <!-- Wizard Container Card -->
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+          
+          <!-- Wizard Progress Bar Header -->
+          <div class="bg-slate-100/80 px-6 sm:px-8 py-4 border-b border-slate-200">
+            <div class="flex items-center justify-between mb-2">
+              <span id="wizard-step-label" class="text-xs font-bold uppercase tracking-wider text-brand-700">Step 1 of 4: Select Condition</span>
+              <span id="wizard-progress-percent" class="text-xs font-bold text-slate-500">25%</span>
+            </div>
+            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+              <div id="wizard-progress-fill" class="bg-gradient-to-r from-brand-600 to-healing-500 h-full w-1/4 transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <!-- Wizard Body -->
+          <div class="p-6 sm:p-10">
+            
+            <!-- Step 1: Health Problem Selection -->
+            <div id="wizard-step-1" class="wizard-step">
+              <h3 class="text-xl font-bold text-slate-900 mb-2" id="q1-heading">Question 1: What health problem are you experiencing?</h3>
+              <p class="text-sm text-slate-500 mb-4" id="q1-sub">Select the option that most closely matches your current concern:</p>
+              
+              <!-- Search Icon & Problem Search Filter -->
+              <div class="relative mb-4 max-w-md">
+                <div class="relative flex items-center shadow-sm rounded-2xl bg-slate-50 border-2 border-slate-200 focus-within:border-brand-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-100 transition-all">
+                  <span class="pl-3.5 pr-2 text-brand-600 flex items-center">
+                    <i class="fa-solid fa-magnifying-glass text-base"></i>
+                  </span>
+                  <input 
+                    type="text" 
+                    id="wizard-problem-search" 
+                    placeholder="Search problem (burn, cut, fever, sprain, headache)..." 
+                    class="w-full py-2.5 pr-8 bg-transparent text-sm text-slate-800 placeholder-slate-400 focus:outline-none"
+                    oninput="filterWizardProblems(this.value)"
+                  />
+                  <button type="button" onclick="clearWizardProblemSearch()" id="wizard-search-clear" class="hidden absolute right-3 text-slate-400 hover:text-slate-600 text-xs">
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Decision Statement below Question 1 -->
+              <div class="p-3.5 bg-brand-50 border border-brand-200 rounded-2xl mb-6 flex items-start gap-2.5 text-xs text-brand-900 shadow-sm" id="q1-decision-statement">
+                <i class="fa-solid fa-circle-info text-brand-600 mt-0.5 flex-shrink-0 text-base"></i>
+                <div>
+                  <strong class="font-bold text-brand-800 uppercase tracking-wide text-[11px] block mb-0.5">Decision Statement for Question 1:</strong>
+                  <span id="q1-statement-text">IF minor health condition = YES AND severe symptoms = NO THEN display basic first-aid guidance. IF serious warning signs are present THEN immediately recommend emergency medical attention.</span>
+                </div>
+              </div>
+              
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4" id="problem-selector-grid">
+                <!-- Selectable options -->
+                <button type="button" onclick="selectProblem('minor-burns', 'Minor Burn')" class="problem-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-left transition flex flex-col items-center text-center group">
+                  <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-2 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                  </div>
+                  <span class="text-sm font-bold text-slate-800">Minor Burn</span>
+                </button>
+
+                <button type="button" onclick="selectProblem('cuts-and-wounds', 'Cut or Wound')" class="problem-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-left transition flex flex-col items-center text-center group">
+                  <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-2 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-bandage"></i>
+                  </div>
+                  <span class="text-sm font-bold text-slate-800">Cut / Wound</span>
+                </button>
+
+                <button type="button" onclick="selectProblem('nosebleeds', 'Nosebleed')" class="problem-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-left transition flex flex-col items-center text-center group">
+                  <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl mb-2 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-droplet"></i>
+                  </div>
+                  <span class="text-sm font-bold text-slate-800">Nosebleed</span>
+                </button>
+
+                <button type="button" onclick="selectProblem('fever', 'Fever')" class="problem-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-left transition flex flex-col items-center text-center group">
+                  <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-xl mb-2 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-temperature-high"></i>
+                  </div>
+                  <span class="text-sm font-bold text-slate-800">Fever</span>
+                </button>
+
+                <button type="button" onclick="selectProblem('headache', 'Headache')" class="problem-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-left transition flex flex-col items-center text-center group">
+                  <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl mb-2 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-brain"></i>
+                  </div>
+                  <span class="text-sm font-bold text-slate-800">Headache</span>
+                </button>
+
+                <button type="button" onclick="selectProblem('sprains', 'Sprain')" class="problem-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-left transition flex flex-col items-center text-center group">
+                  <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-2 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-bone"></i>
+                  </div>
+                  <span class="text-sm font-bold text-slate-800">Sprain</span>
+                </button>
+
+                <button type="button" onclick="selectProblem('insect-bites', 'Insect Bite')" class="problem-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-left transition flex flex-col items-center text-center group">
+                  <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-2 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-bug"></i>
+                  </div>
+                  <span class="text-sm font-bold text-slate-800">Insect Bite</span>
+                </button>
+
+                <button type="button" onclick="selectProblem('mild-diarrhoea', 'Mild Diarrhoea')" class="problem-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-left transition flex flex-col items-center text-center group">
+                  <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-xl mb-2 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-bottle-water"></i>
+                  </div>
+                  <span class="text-sm font-bold text-slate-800">Mild Diarrhoea</span>
+                </button>
+              </div>
+
+              <div id="step-1-warning" class="hidden mt-4 p-3 bg-red-50 text-red-700 text-xs rounded-xl font-medium">
+                Please select one problem before proceeding.
+              </div>
+            </div>
+
+            <!-- Step 2: Severity Assessment (YES/NO) -->
+            <div id="wizard-step-2" class="wizard-step hidden">
+              <div class="flex items-center gap-2 mb-2 text-brand-600 text-sm font-bold">
+                <i class="fa-solid fa-shield-virus"></i>
+                <span id="selected-problem-badge">Selected: Minor Burn</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-2" id="q2-heading">Question 2: Are you experiencing severe symptoms?</h3>
+              <p class="text-sm text-slate-500 mb-4" id="q2-sub">
+                Examples of severe symptoms include: unbearable excruciating pain, large open blisters, deep tissue cuts, heavy nonstop bleeding, temperature &gt; 102.5°F, or feeling faint/dizzy.
+              </p>
+
+              <!-- Decision Statement below Question 2 -->
+              <div class="p-3.5 bg-amber-50 border border-amber-200 rounded-2xl mb-6 flex items-start gap-2.5 text-xs text-amber-900 shadow-sm" id="q2-decision-statement">
+                <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 flex-shrink-0 text-base"></i>
+                <div>
+                  <strong class="font-bold text-amber-800 uppercase tracking-wide text-[11px] block mb-0.5">Decision Statement for Question 2:</strong>
+                  <span id="q2-statement-text">IF severe symptoms = YES THEN urgent medical evaluation is recommended. IF severe symptoms = NO THEN proceed to check progression over time.</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button type="button" onclick="selectSevere(true)" class="severe-btn p-6 rounded-2xl border-2 border-slate-200 hover:border-red-500 hover:bg-red-50 text-center transition group flex flex-col items-center justify-center">
+                  <div class="w-14 h-14 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                  </div>
+                  <span class="text-lg font-bold text-red-700" id="q2-btn-yes">YES</span>
+                  <span class="text-xs text-slate-500 mt-1" id="q2-btn-yes-sub">Severe, unbearable, or high intensity</span>
+                </button>
+
+                <button type="button" onclick="selectSevere(false)" class="severe-btn p-6 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-center transition group flex flex-col items-center justify-center">
+                  <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-circle-check"></i>
+                  </div>
+                  <span class="text-lg font-bold text-emerald-700" id="q2-btn-no">NO</span>
+                  <span class="text-xs text-slate-500 mt-1" id="q2-btn-no-sub">Mild, manageable, superficial</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Progression Assessment (YES/NO) -->
+            <div id="wizard-step-3" class="wizard-step hidden">
+              <h3 class="text-xl font-bold text-slate-900 mb-2" id="q3-heading">Question 3: Is the condition getting worse?</h3>
+              <p class="text-sm text-slate-500 mb-4" id="q3-sub">
+                Has the pain, swelling, bleeding, temperature, or redness increased or spread since it began?
+              </p>
+
+              <!-- Decision Statement below Question 3 -->
+              <div class="p-3.5 bg-sky-50 border border-sky-200 rounded-2xl mb-6 flex items-start gap-2.5 text-xs text-sky-900 shadow-sm" id="q3-decision-statement">
+                <i class="fa-solid fa-arrow-trend-up text-sky-600 mt-0.5 flex-shrink-0 text-base"></i>
+                <div>
+                  <strong class="font-bold text-sky-800 uppercase tracking-wide text-[11px] block mb-0.5">Decision Statement for Question 3:</strong>
+                  <span id="q3-statement-text">IF condition is getting worse = YES THEN clinical evaluation within 12–24 hours is advised. IF condition is stable or improving = NO THEN recommend standard self-care and close monitoring.</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button type="button" onclick="selectWorsening(true)" class="worsening-btn p-6 rounded-2xl border-2 border-slate-200 hover:border-amber-500 hover:bg-amber-50 text-center transition group flex flex-col items-center justify-center">
+                  <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                  </div>
+                  <span class="text-lg font-bold text-amber-800" id="q3-btn-yes">YES</span>
+                  <span class="text-xs text-slate-500 mt-1" id="q3-btn-yes-sub">Condition is worsening or spreading</span>
+                </button>
+
+                <button type="button" onclick="selectWorsening(false)" class="worsening-btn p-6 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-center transition group flex flex-col items-center justify-center">
+                  <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-shield-heart"></i>
+                  </div>
+                  <span class="text-lg font-bold text-emerald-700" id="q3-btn-no">NO</span>
+                  <span class="text-xs text-slate-500 mt-1" id="q3-btn-no-sub">Stable or gradually improving</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 4: Red Flag Screen Check (Immediate Emergency Intercept) -->
+            <div id="wizard-step-4" class="wizard-step hidden">
+              <div class="p-4 bg-red-50 border border-red-200 rounded-2xl mb-4">
+                <div class="flex items-start gap-3">
+                  <i class="fa-solid fa-triangle-exclamation text-red-600 text-xl mt-0.5"></i>
+                  <div>
+                    <h4 class="text-sm font-bold text-red-800" id="q4-heading">Safety Check: Emergency Red Flags</h4>
+                    <p class="text-xs text-red-700 mt-0.5" id="q4-sub">
+                      Check any of the following critical signs if they apply to the current situation right now:
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Decision Statement below Question 4 -->
+              <div class="p-3.5 bg-rose-50 border border-rose-200 rounded-2xl mb-6 flex items-start gap-2.5 text-xs text-rose-900 shadow-sm" id="q4-decision-statement">
+                <i class="fa-solid fa-shield-halved text-red-600 mt-0.5 flex-shrink-0 text-base"></i>
+                <div>
+                  <strong class="font-bold text-red-800 uppercase tracking-wide text-[11px] block mb-0.5">Decision Statement for Question 4:</strong>
+                  <span id="q4-statement-text">IF serious red-flag warning signs are present = YES THEN immediately call emergency services on 112 in India.</span>
+                </div>
+              </div>
+
+              <div class="space-y-3 mb-6" id="red-flags-checklist">
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                  <input type="checkbox" value="breathing" class="rf-check mt-1 w-4 h-4 text-red-600 rounded focus:ring-red-500">
+                  <span class="text-sm text-slate-700"><strong>Difficulty breathing</strong>, choking, wheezing, or gasping for air</span>
+                </label>
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                  <input type="checkbox" value="bleeding" class="rf-check mt-1 w-4 h-4 text-red-600 rounded focus:ring-red-500">
+                  <span class="text-sm text-slate-700"><strong>Severe spurting bleeding</strong> that does not stop with continuous pressure</span>
+                </label>
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                  <input type="checkbox" value="consciousness" class="rf-check mt-1 w-4 h-4 text-red-600 rounded focus:ring-red-500">
+                  <span class="text-sm text-slate-700"><strong>Loss of consciousness</strong>, fainting, confusion, or slurred speech</span>
+                </label>
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                  <input type="checkbox" value="chest" class="rf-check mt-1 w-4 h-4 text-red-600 rounded focus:ring-red-500">
+                  <span class="text-sm text-slate-700"><strong>Crushing chest pain</strong> or heavy pressure radiating to arm or jaw</span>
+                </label>
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                  <input type="checkbox" value="allergy" class="rf-check mt-1 w-4 h-4 text-red-600 rounded focus:ring-red-500">
+                  <span class="text-sm text-slate-700"><strong>Allergic swelling</strong> of lips, tongue, throat tightness, or widespread hives</span>
+                </label>
+              </div>
+
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+                <span class="text-xs text-slate-500">None of these apply? Proceed to view your guidance.</span>
+                <button type="button" onclick="evaluateDecisionTree()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-healing-600 hover:from-brand-700 hover:to-healing-700 text-white font-bold text-sm shadow-md transition">
+                  Get Guidance &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 5: Triage Results Display -->
+            <div id="wizard-step-result" class="wizard-step hidden">
+              <!-- Dynamically populated by JS Decision Tree Logic -->
+            </div>
+
+          </div>
+
+          <!-- Wizard Navigation Footer (Back / Reset) -->
+          <div class="bg-slate-50 px-6 sm:px-8 py-4 border-t border-slate-200 flex items-center justify-between">
+            <button id="wizard-back-btn" onclick="wizardGoBack()" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-xl hover:bg-slate-100 transition hidden">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Back
+            </button>
+            <div class="text-xs text-slate-400 font-medium">Educational Decision-Tree Engine</div>
+            <button onclick="resetWizard()" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-600 bg-white border border-slate-200 rounded-xl hover:bg-slate-100 transition">
+              <i class="fa-solid fa-rotate-right mr-1"></i> Start Over
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. AI-Based Symptom Classification Section -->
+    <section id="ai-classifier" class="py-16 sm:py-20 bg-white/65 border-b border-slate-200/70 backdrop-blur-[2px]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center mb-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-robot"></i> Machine Learning Demonstration
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            AI-Based Symptom Classification
+          </h2>
+          <p class="mt-2 text-base text-slate-600 max-w-xl mx-auto">
+            Explore how natural language processing and machine learning models map student symptoms to first-aid educational categories.
+          </p>
+        </div>
+
+        <!-- AI Classification Card -->
+        <div class="bg-gradient-to-br from-slate-50 to-indigo-50/30 rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-lg">
+          
+          <!-- Notice Header -->
+          <div class="flex items-start gap-3 p-4 bg-blue-50 border border-blue-200 rounded-2xl mb-6">
+            <i class="fa-solid fa-circle-info text-blue-600 text-lg mt-0.5"></i>
+            <div class="text-xs sm:text-sm text-blue-800 leading-relaxed">
+              <strong>ML Model Demonstration:</strong> Combines a TF-IDF classifier with symptom-language matching for English, Hindi, Telugu, Tamil, Kannada, and common Romanized phrases or misspellings. It provides educational category guidance and does NOT diagnose diseases or prescribe medicine.
+            </div>
+          </div>
+
+          <!-- Input Area -->
+          <div class="space-y-4">
+            <label for="ai-symptom-input" class="block text-sm font-bold text-slate-800">
+              Describe your symptoms in plain words:
+            </label>
+            <div class="relative">
+              <textarea 
+                id="ai-symptom-input" 
+                rows="3" 
+                placeholder="Describe what you feel in any language. Simple words are okay."
+                aria-describedby="ai-input-help ai-voice-status"
+                class="w-full p-4 pr-14 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 text-slate-800 text-sm sm:text-base resize-none transition"
+              ></textarea>
+              <button
+                type="button"
+                id="ai-voice-btn"
+                onclick="startInlineSpeechRecognition('ai-symptom-input')"
+                aria-label="Describe symptoms by voice"
+                aria-describedby="ai-input-help"
+                aria-pressed="false"
+                title="Describe symptoms by voice"
+                class="absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100 hover:text-indigo-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500 transition"
+              >
+                <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p id="ai-input-help" class="text-xs text-slate-500">Use everyday words in English, Hindi, Telugu, Tamil, or Kannada. Mention where it hurts and what happened.</p>
+            <p id="ai-voice-status" class="min-h-4 text-xs text-indigo-700" role="status" aria-live="polite"></p>
+
+            <!-- Quick Example Pills -->
+            <div>
+              <span class="text-xs font-semibold text-slate-500 mr-2">Try quick examples:</span>
+              <div class="inline-flex flex-wrap gap-2 mt-1">
+                <button type="button" onclick="setAiExample('Kettle burn on hand with red painful skin without blisters')" class="text-xs bg-white border border-slate-200 hover:border-indigo-300 text-slate-700 px-2.5 py-1 rounded-lg transition">
+                  🔥 Kettle Burn
+                </button>
+                <button type="button" onclick="setAiExample('Paper cut on finger while turning textbook pages, minor bleeding')" class="text-xs bg-white border border-slate-200 hover:border-indigo-300 text-slate-700 px-2.5 py-1 rounded-lg transition">
+                  🩹 Paper Cut
+                </button>
+                <button type="button" onclick="setAiExample('Bleeding from nose after sitting in dry hostel air-conditioned room')" class="text-xs bg-white border border-slate-200 hover:border-indigo-300 text-slate-700 px-2.5 py-1 rounded-lg transition">
+                  🩸 Nosebleed
+                </button>
+                <button type="button" onclick="setAiExample('Twisted ankle on hostel stairs, mild swelling, can limp slowly')" class="text-xs bg-white border border-slate-200 hover:border-indigo-300 text-slate-700 px-2.5 py-1 rounded-lg transition">
+                  🦶 Twisted Ankle
+                </button>
+                <button type="button" onclick="setAiExample('Crushing chest pain radiating to left arm and gasping for breath')" class="text-xs bg-red-50 border border-red-200 hover:border-red-400 text-red-700 px-2.5 py-1 rounded-lg transition">
+                  🚨 Chest Pain (Emergency)
+                </button>
+                <button type="button" onclick="setAiExample('xyz qwe 123 obscure words with no medical relevance')" class="text-xs bg-slate-100 border border-slate-200 text-slate-500 px-2.5 py-1 rounded-lg transition">
+                  ❓ Ambiguous Test
+                </button>
+              </div>
+            </div>
+
+            <!-- Classify Button -->
+            <div class="pt-2 flex items-center justify-between gap-4">
+              <button 
+                id="btn-run-classifier" 
+                onclick="runAiClassification()" 
+                class="px-7 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5 flex items-center gap-2"
+              >
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Analyze & Classify</span>
+              </button>
+              <button 
+                type="button" 
+                onclick="clearAiInput()" 
+                class="text-xs font-semibold text-slate-500 hover:text-slate-800"
+              >
+                Clear Input
+              </button>
+            </div>
+          </div>
+
+          <!-- Classification Output Box -->
+          <div id="ai-result-box" class="hidden mt-8 pt-8 border-t border-slate-200">
+            <!-- Populated via script.js -->
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. Emergency Assistance Section (India Numbers & Critical SOP) -->
+    <section id="emergency" class="py-16 sm:py-20 bg-gradient-to-b from-red-50/60 via-rose-50/40 to-white/65 backdrop-blur-[2px]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Emergency Alert Banner -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-red-600 to-rose-700 text-white shadow-xl shadow-red-600/20 mb-12">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4 text-center md:text-left">
+              <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center text-3xl flex-shrink-0 animate-bounce">
+                <i class="fa-solid fa-truck-medical text-white"></i>
+              </div>
+              <div>
+                <span class="text-xs uppercase tracking-widest font-extrabold bg-white/30 px-3 py-1 rounded-full">High-Priority Alert</span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold mt-1">Life-Threatening Emergency?</h3>
+                <p class="text-red-100 text-sm sm:text-base max-w-xl">
+                  Do not wait or rely on home first aid for critical emergencies. Seek immediate professional medical help.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <a href="tel:112" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-red-50 text-red-700 font-extrabold text-lg shadow-lg flex items-center gap-2 transition transform hover:scale-105">
+                <i class="fa-solid fa-phone"></i> Call 112 (National SOS)
+              </a>
+              <a href="tel:108" class="px-6 py-3.5 rounded-2xl bg-red-800/80 hover:bg-red-900 text-white font-extrabold text-lg shadow-lg flex items-center gap-2 border border-white/20 transition">
+                <i class="fa-solid fa-ambulance"></i> Call 108 where available
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emergency contacts in India -->
+        <div class="mb-14">
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-phone-volume text-red-600"></i>
+            <span>Emergency Contacts (India)</span>
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <div class="bg-white p-5 rounded-2xl border border-red-200 shadow-sm hover:border-red-400 transition">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-red-600 uppercase tracking-wide">All-in-One Helpline</span>
+                <span class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center text-sm">
+                  <i class="fa-solid fa-shield-cat"></i>
+                </span>
+              </div>
+              <div class="text-3xl font-black text-slate-900 mb-1">112</div>
+              <p class="text-xs text-slate-500 mb-4">Unified National Emergency Helpline (Police, Fire, Medical) across India.</p>
+              <a href="tel:112" class="w-full inline-flex items-center justify-center gap-2 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded-xl transition">
+                <i class="fa-solid fa-phone"></i> Call 112
+              </a>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-red-200 shadow-sm hover:border-red-400 transition">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-red-600 uppercase tracking-wide">Ambulance Service</span>
+                <span class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center text-sm">
+                  <i class="fa-solid fa-ambulance"></i>
+                </span>
+              </div>
+              <div class="text-3xl font-black text-slate-900 mb-1">108</div>
+              <p class="text-xs text-slate-500 mb-4">Ambulance service availability varies by location. Call 112 if unsure or unavailable.</p>
+              <a href="tel:108" class="w-full inline-flex items-center justify-center gap-2 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded-xl transition">
+                <i class="fa-solid fa-phone"></i> Call 108 where available
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 6 Critical Emergency Conditions Guidance Cards -->
+        <div>
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+            <span>Critical Conditions Requiring Immediate Emergency Care</span>
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- 1. Severe Bleeding -->
+            <div class="bg-white rounded-2xl p-6 border-2 border-red-100 shadow-sm hover:shadow-md transition">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-droplet"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-900">1. Severe Bleeding</h4>
+              </div>
+              <p class="text-xs font-semibold text-red-600 mb-2">Pulsing, spurting, or uncontrollable flow</p>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Apply continuous firm direct pressure with clean thick cloth/pad. Do NOT take the pad off to peek. Elevate limb if no fracture.
+              </p>
+              <div class="text-[11px] bg-red-50 p-2.5 rounded-xl text-red-700 font-medium">
+                <strong>Action:</strong> Call 112 now. Ambulance service 108 varies by location; use 112 if unsure.
+              </div>
+            </div>
+
+            <!-- 2. Difficulty Breathing -->
+            <div class="bg-white rounded-2xl p-6 border-2 border-red-100 shadow-sm hover:shadow-md transition">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-lungs"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-900">2. Difficulty Breathing</h4>
+              </div>
+              <p class="text-xs font-semibold text-red-600 mb-2">Gasping, blue lips, severe asthma</p>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Sit person upright immediately. Loosen tight collar or tie. If asthmatic, administer prescribed reliever inhaler.
+              </p>
+              <div class="text-[11px] bg-red-50 p-2.5 rounded-xl text-red-700 font-medium">
+                <strong>Action:</strong> If choking, perform abdominal thrusts. Call 112 now.
+              </div>
+            </div>
+
+            <!-- 3. Unconsciousness / Collapse -->
+            <div class="bg-white rounded-2xl p-6 border-2 border-red-100 shadow-sm hover:shadow-md transition">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-user-slash"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-900">3. Unconsciousness</h4>
+              </div>
+              <p class="text-xs font-semibold text-red-600 mb-2">Unresponsive to voice or touch</p>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Check breathing. If breathing, place in recovery position (on their side). If NOT breathing, start chest compressions (CPR).
+              </p>
+              <div class="text-[11px] bg-red-50 p-2.5 rounded-xl text-red-700 font-medium">
+                <strong>Action:</strong> Alert the warden and call 112. Never give food or drink to an unconscious person.
+              </div>
+            </div>
+
+            <!-- 4. Severe Burns -->
+            <div class="bg-white rounded-2xl p-6 border-2 border-red-100 shadow-sm hover:shadow-md transition">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-fire"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-900">4. Severe 3rd-Degree Burns</h4>
+              </div>
+              <p class="text-xs font-semibold text-red-600 mb-2">Charred, white, or extensive area</p>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Do NOT remove stuck clothing. Do NOT apply cold ice or remedies. Cover with clean dry non-fluffy sheet to prevent shock.
+              </p>
+              <div class="text-[11px] bg-red-50 p-2.5 rounded-xl text-red-700 font-medium">
+                <strong>Action:</strong> Call 112 now. Ambulance service 108 varies by location; use 112 if unsure.
+              </div>
+            </div>
+
+            <!-- 5. Chest Pain -->
+            <div class="bg-white rounded-2xl p-6 border-2 border-red-100 shadow-sm hover:shadow-md transition">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-heart-crack"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-900">5. Chest Pain / Heart Event</h4>
+              </div>
+              <p class="text-xs font-semibold text-red-600 mb-2">Crushing weight on chest, arm pain</p>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Seat person in comfortable reclining position. Stop all physical exertion. Stay calm and loosen clothing around throat.
+              </p>
+              <div class="text-[11px] bg-red-50 p-2.5 rounded-xl text-red-700 font-medium">
+                <strong>Action:</strong> Call 112 immediately. Do not let the person walk.
+              </div>
+            </div>
+
+            <!-- 6. Serious Allergic Reaction -->
+            <div class="bg-white rounded-2xl p-6 border-2 border-red-100 shadow-sm hover:shadow-md transition">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-shield-virus"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-900">6. Anaphylaxis (Allergy)</h4>
+              </div>
+              <p class="text-xs font-semibold text-red-600 mb-2">Lip/throat swelling, severe wheeze</p>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                If the student has a prescribed Epinephrine auto-injector (EpiPen), administer to outer mid-thigh. Lay flat with legs elevated.
+              </p>
+              <div class="text-[11px] bg-red-50 p-2.5 rounded-xl text-red-700 font-medium">
+                <strong>Action:</strong> Call 112 immediately, even if symptoms temporarily improve.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="mt-12">
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-paw text-amber-600"></i>
+            <span>Animal Bites, Suspected Poisoning & Food-Related Illness</span>
+          </h3>
+          <p class="text-sm text-slate-600 mb-6 max-w-3xl">
+            There is no safe universal snack or trick to keep someone active. Do not make an injured or unwell person walk, and never force food or drink. Call 112 for severe symptoms and follow the emergency operator's instructions.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <article class="bg-white rounded-2xl p-6 border-2 border-amber-200 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-staff-snake"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-900">Snakebite</h4>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                Move away from the snake only if safe. Keep the person calm, still, and lying down; gently immobilize the bitten limb and remove rings or tight items.
+              </p>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Do not cut or suck the wound, apply ice or a tourniquet, or use herbs or chemicals. Do not try to catch the snake.
+              </p>
+              <div class="text-[11px] bg-amber-50 p-2.5 rounded-xl text-amber-900 font-medium">
+                <strong>Action:</strong> Call 112 and arrange urgent hospital care. Ambulance service 108 varies by location; use 112 if unsure.
+              </div>
+            </article>
+
+            <article class="bg-white rounded-2xl p-6 border-2 border-amber-200 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-dog"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-900">Animal Bite or Scratch</h4>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                Get to a safe place. Wash the bite or scratch with soap and running water for 15 minutes, then cover it loosely with a clean dressing.
+              </p>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Do not wait for symptoms or assume the animal is healthy. A clinician must assess rabies prevention and tetanus vaccination promptly.
+              </p>
+              <div class="text-[11px] bg-amber-50 p-2.5 rounded-xl text-amber-900 font-medium">
+                <strong>Action:</strong> Seek urgent medical care. For heavy bleeding or a serious injury, call 112.
+              </div>
+            </article>
+
+            <article class="bg-white rounded-2xl p-6 border-2 border-red-200 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-900">Possible Poisoning</h4>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                This includes swallowing, breathing in, or touching a harmful chemical, medicine, plant, or unknown substance. Get away from fumes only if you can do so safely.
+              </p>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Do not induce vomiting or give food, drink, milk, or medication unless emergency professionals tell you to. Keep the package or take a photo for clinicians.
+              </p>
+              <div class="text-[11px] bg-red-50 p-2.5 rounded-xl text-red-800 font-medium">
+                <strong>Action:</strong> Call 112 or seek emergency care now, even if symptoms have not started. Monitor breathing; if unconscious but breathing, place on their side. Give nothing by mouth.
+              </div>
+            </article>
+
+            <article class="bg-white rounded-2xl p-6 border-2 border-blue-200 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-bowl-food"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-900">Vomiting or Diarrhoea After Food</h4>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                If the person is fully awake, can swallow normally, and is not suspected of swallowing a toxin, offer small frequent sips of oral rehydration solution (ORS) or clean fluids. Do not force food or drink.
+              </p>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Confusion, fainting, blood in vomit or stool, severe pain, inability to keep fluids down, or very little urine needs urgent medical assessment.
+              </p>
+              <div class="text-[11px] bg-blue-50 p-2.5 rounded-xl text-blue-900 font-medium">
+                <strong>Action:</strong> Call 112 for collapse, confusion, breathing problems, or other severe symptoms. Otherwise contact a healthcare professional promptly if symptoms are worsening.
+              </div>
+            </article>
+          </div>
+
+          <p class="mt-5 text-xs text-slate-500">
+            References:
+            <a class="text-brand-700 underline" href="https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming" target="_blank" rel="noopener noreferrer">WHO snakebite guidance</a>,
+            <a class="text-brand-700 underline" href="https://www.who.int/news-room/fact-sheets/detail/rabies" target="_blank" rel="noopener noreferrer">WHO rabies guidance</a>, and
+            <a class="text-brand-700 underline" href="https://www.nhs.uk/conditions/poisoning/" target="_blank" rel="noopener noreferrer">NHS poisoning first aid</a>.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5.5 Nearby Hospital Finder Section -->
+    <section id="nearby-hospitals" class="py-16 sm:py-20 bg-gradient-to-b from-white/60 via-teal-50/30 to-slate-50/55 border-t border-b border-slate-200/70 backdrop-blur-[2px]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-hospital-user text-teal-600"></i> Emergency Healthcare Locator
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight" id="hospitals-section-title">
+            Hospital Directory by City
+          </h2>
+          <p class="mt-2 text-base text-slate-600 max-w-2xl mx-auto" id="hospitals-section-sub">
+            Browse hospital map searches by city. This directory does not use GPS and does not verify current services or contact details; confirm information with the hospital. Call 112 in an emergency.
+          </p>
+        </div>
+
+        <!-- City Selector & Geolocation Search Controls -->
+        <div class="max-w-3xl mx-auto mb-10 bg-white p-4 sm:p-5 rounded-3xl shadow-md border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <label for="hospital-city-select" class="text-xs font-bold text-slate-700 whitespace-nowrap flex items-center gap-1.5">
+              <i class="fa-solid fa-location-dot text-teal-600"></i> Select City / Region:
+            </label>
+            <select id="hospital-city-select" onchange="filterHospitalsByCity(this.value)" class="py-2 px-3 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="all">All Available Hospitals</option>
+              <option value="Hyderabad" selected>Hyderabad</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Delhi">Delhi NCR</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Chennai">Chennai</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Hospitals Card Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="hospitals-cards-grid">
+          <!-- Rendered via JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. Hostel & Campus First-Aid Kit Checklist Interactive Tool -->
+    <section id="kit-checklist" class="py-16 sm:py-20 bg-white/65 backdrop-blur-[2px]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-box-archive"></i> Hostel Preparedness
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Hostel First-Aid Kit Checklist
+          </h2>
+          <p class="mt-2 text-base text-slate-600 max-w-xl mx-auto">
+            Interactive checklist of essential supplies every student or hostel room should keep handy. Ticks are saved to your browser automatically.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8">
+          
+          <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-6">
+            <div>
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Your Readiness Score</span>
+              <div class="text-2xl font-black text-brand-700" id="kit-score-text">0 / 10 Items Ready</div>
+            </div>
+            <button onclick="resetKitChecklist()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">
+              Reset Checklist
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="kit-items-list">
+            <!-- Dynamically generated with localStorage integration -->
+          </div>
+
+          <div class="mt-6 p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs text-emerald-800 flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-emerald-600 text-lg flex-shrink-0"></i>
+            <span><strong>Hostel Tip:</strong> Store your first aid box in a cool, dry place away from direct sunlight. Regularly check expiry dates each semester.</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. FAQ & Hostel Health Tips Section -->
+    <section id="faq" class="py-16 sm:py-20 bg-slate-50/55 border-t border-slate-200/70 backdrop-blur-[2px]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-circle-question"></i> Common Questions
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Frequently Asked Questions
+          </h2>
+          <p class="mt-2 text-base text-slate-600">
+            Everyday health, hostel messes, study strain, and emergency protocols clarified.
+          </p>
+        </div>
+
+        <!-- Accordion Items -->
+        <div class="space-y-4" id="faq-accordion">
+          
+          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+            <button onclick="toggleFaq(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-slate-800 hover:text-brand-600 transition">
+              <span>Why should I NEVER apply toothpaste or ice to a minor burn?</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-5 pb-5 text-sm text-slate-600 border-t border-slate-100 hidden">
+              Ice causes acute vasoconstriction, reducing blood supply and damaging already fragile tissue (inducing frostbite on burned skin). Toothpaste contains abrasive chemicals, menthol, and calcium that seal heat inside the tissue and introduce bacterial contamination. The only medically verified immediate response is cool running tap water for 15-20 minutes.
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+            <button onclick="toggleFaq(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-slate-800 hover:text-brand-600 transition">
+              <span>Why shouldn't I tilt my head back during a nosebleed?</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-5 pb-5 text-sm text-slate-600 border-t border-slate-100 hidden">
+              Tilting your head back directs the blood flow straight down into your throat and stomach. This can cause coughing, choking, nausea, and vomiting, or in severe cases, aspiration into your lungs. Always lean slightly forward and firmly pinch the soft lower nose for 10-15 minutes.
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+            <button onclick="toggleFaq(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-slate-800 hover:text-brand-600 transition">
+              <span>What should hostel students do during mild diarrhoea from mess food?</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-5 pb-5 text-sm text-slate-600 border-t border-slate-100 hidden">
+              The number one priority is preventing electrolyte and fluid loss. Sip Oral Rehydration Salts (ORS) solution continuously. Stick to the BRAT diet (Bananas, Rice/khichdi, curd, Toast). Avoid oily mess curries, sodas, and excess caffeine. If stools have blood, high fever develops, or you cannot keep fluids down for 12 hours, visit the health centre.
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+            <button onclick="toggleFaq(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-slate-800 hover:text-brand-600 transition">
+              <span>When does an ankle sprain need an X-ray at the hospital?</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-5 pb-5 text-sm text-slate-600 border-t border-slate-100 hidden">
+              According to the clinically proven Ottawa Ankle Rules, an X-ray is needed if you are completely unable to bear weight and take four steps immediately after injury, if there is severe bone tenderness along the lower 6 cm of the fibula/tibia (ankle bones), or if visible bone deformity is present.
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+            <button onclick="toggleFaq(this)" class="w-full text-left p-5 flex items-center justify-between font-bold text-slate-800 hover:text-brand-600 transition">
+              <span>What is the 20-20-20 rule for study-induced headaches?</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-5 pb-5 text-sm text-slate-600 border-t border-slate-100 hidden">
+              Every 20 minutes spent looking at a computer or phone screen, shift your focus to look at an object at least 20 feet away for at least 20 seconds. This relaxes the ciliary muscles in your eyes, reducing digital eye strain and preventing tension headaches during late-night study sessions.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 8. About Us, Source References & Medical Disclaimer Section -->
+    <section id="about" class="py-16 sm:py-20 bg-white/65 backdrop-blur-[2px]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider mb-3">
+              <i class="fa-solid fa-building-columns"></i> College Engineering Project
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+              About Smart Health Guide
+            </h2>
+            <p class="text-base text-slate-600 leading-relaxed mb-4">
+              <strong>Smart Health Guide</strong> is an educational healthcare guidance and first-aid decision support web application built to empower college students, hostel residents, and campus communities with verified first-aid knowledge.
+            </p>
+            <p class="text-base text-slate-600 leading-relaxed mb-6">
+              Combining interactive decision trees with a machine learning classification engine, this project demonstrates how accessible technology can bridge the gap between initial health uncertainty and timely, safe medical action.
+            </p>
+
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 text-sm text-slate-700">
+                <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                <span>Educational learning aid: Never replaces a qualified physician.</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm text-slate-700">
+                <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                <span>No prescription medicines or drug dosages are promoted.</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm text-slate-700">
+                <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                <span>Privacy-first design: Zero health data or tracking stored on external servers.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Official Medical Reference Sources Card -->
+          <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8">
+            <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-book-medical text-brand-600"></i>
+              <span>Trusted Medical Source References</span>
+            </h3>
+            
+            <div class="space-y-4 text-xs sm:text-sm text-slate-600">
+              <div class="p-4 bg-white rounded-2xl border border-slate-200 flex items-start gap-3">
+                <span class="font-black text-brand-700 text-sm">WHO</span>
+                <div>
+                  <p class="font-bold text-slate-800">World Health Organization (WHO)</p>
+                  <p class="text-slate-500 text-xs">Guidelines on Burns, Trauma & Acute Illness Management (who.int)</p>
+                </div>
+              </div>
+
+              <div class="p-4 bg-white rounded-2xl border border-slate-200 flex items-start gap-3">
+                <span class="font-black text-blue-700 text-sm">NHS</span>
+                <div>
+                  <p class="font-bold text-slate-800">National Health Service UK (NHS)</p>
+                  <p class="text-slate-500 text-xs">Health A to Z First Aid, Cuts, Sprains, and Fever Protocols (nhs.uk)</p>
+                </div>
+              </div>
+
+              <div class="p-4 bg-white rounded-2xl border border-slate-200 flex items-start gap-3">
+                <span class="font-black text-emerald-700 text-sm">NLM</span>
+                <div>
+                  <p class="font-bold text-slate-800">MedlinePlus (U.S. National Library of Medicine)</p>
+                  <p class="text-slate-500 text-xs">Peer-reviewed consumer health encyclopedia and emergency care (medlineplus.gov)</p>
+                </div>
+              </div>
+
+              <div class="p-4 bg-white rounded-2xl border border-slate-200 flex items-start gap-3">
+                <span class="font-black text-red-700 text-sm">IRCS</span>
+                <div>
+                  <p class="font-bold text-slate-800">Indian Red Cross Society & Ministry of Health</p>
+                  <p class="text-slate-500 text-xs">National emergency helpline integration & community first-aid manuals</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Strict Disclaimer Box -->
+        <div class="mt-12 p-6 sm:p-8 rounded-3xl bg-amber-50 border-2 border-amber-200/80">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl flex-shrink-0">
+              <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+            <div>
+              <h4 class="text-base font-bold text-amber-900 mb-1">Important Safety & Medical Disclaimer</h4>
+              <p class="text-xs sm:text-sm text-amber-800 leading-relaxed">
+                The information provided by Smart Health Guide is designed solely for educational awareness and basic first-aid learning. It is not intended to be a substitute for professional medical advice, clinical diagnosis, or medical treatment. Never disregard professional medical advice or delay seeking it because of something you have read on this website. In an emergency in India, call 112. Ambulance service 108 availability varies by location.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modern Healthcare Footer -->
+  <footer class="relative z-10 bg-slate-900 text-slate-400 py-12 border-t border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+        
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-500 to-healing-500 flex items-center justify-center text-white">
+              <i class="fa-solid fa-notes-medical"></i>
+            </div>
+            <span class="text-lg font-black text-white tracking-tight">Smart Health Guide</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed max-w-sm mb-4">
+            First Aid and Doctor Assistance System tailored for students, campus hostels, and dormitories. Designed to teach foundational first aid and guide responsible healthcare choices.
+          </p>
+          <div class="text-xs text-slate-500">
+            Compliant with WHO & NHS open health guidance standards.
+          </div>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-bold uppercase tracking-wider text-slate-200 mb-3">Quick Navigation</h5>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#first-aid" class="hover:text-white transition">8 First Aid Guides</a></li>
+            <li><a href="#symptom-checker" class="hover:text-white transition">Decision Tree Checker</a></li>
+            <li><a href="#ai-classifier" class="hover:text-white transition">AI Symptom Classifier</a></li>
+            <li><a href="#emergency" class="hover:text-white transition text-red-400">Emergency Helplines (112)</a></li>
+            <li><a href="#kit-checklist" class="hover:text-white transition">Hostel Kit Checklist</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-bold uppercase tracking-wider text-slate-200 mb-3">Emergency Numbers (India)</h5>
+          <ul class="space-y-2 text-xs">
+            <li class="flex items-center justify-between"><span class="text-slate-300">National Emergency:</span> <strong class="text-red-400">112</strong></li>
+            <li class="flex items-center justify-between"><span class="text-slate-300">Ambulance (where available):</span> <strong class="text-red-400">108</strong></li>
+            <li class="mt-2 text-slate-400">Ambulance service availability varies by location. Call 112 if unsure.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>
+          &copy; Smart Health Guide – Educational College Project.
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="#about" class="hover:text-slate-300 transition">Medical Disclaimer</a>
+          <span>•</span>
+          <a href="#about" class="hover:text-slate-300 transition">Source References</a>
+          <span>•</span>
+          <button onclick="window.print()" class="hover:text-slate-300 transition"><i class="fa-solid fa-print"></i> Print</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal for Single Problem Printable Detail View -->
+  <div id="firstaid-detail-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop no-print">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8 relative">
+      <button onclick="closeFirstAidModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-sm transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-content">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Controller -->
+  <script src="translations.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
