@@ -11,8 +11,15 @@ from flask import Flask, jsonify, request, send_from_directory
 from model import SymptomClassifier, CATEGORY_METADATA
 
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
-app = Flask(__name__, static_folder=PROJECT_ROOT, static_url_path='')
+app = Flask(__name__, static_folder=None)
 DATABASE_PATH = os.path.join(app.instance_path, 'smart_health.db')
+PUBLIC_ASSETS = {
+    'favicon.svg',
+    'style.css',
+    'script.js',
+    'translations.js',
+    'presentation.html',
+}
 
 # Initialize ML Classifier
 classifier = SymptomClassifier()
@@ -485,8 +492,10 @@ def serve_static(path):
         return jsonify({"status": "error", "message": "Not found"}), 404
     if path == 'api' or path.startswith('api/'):
         return jsonify({"status": "error", "message": "API endpoint not found"}), 404
-    if os.path.exists(os.path.join(PROJECT_ROOT, path)):
+    if path in PUBLIC_ASSETS:
         return send_from_directory(PROJECT_ROOT, path)
+    if os.path.splitext(path)[1] or any(part.startswith('.') for part in path.split('/')):
+        return jsonify({"status": "error", "message": "Not found"}), 404
     return send_from_directory(PROJECT_ROOT, 'index.html')
 
 @app.route('/api/firstaid', methods=['GET'])

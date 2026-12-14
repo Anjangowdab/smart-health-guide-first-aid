@@ -19,8 +19,19 @@ if (Test-SmartHealthGuide) {
 }
 
 $python = $null
+$pythonArgs = @("-u", "app.py")
+$venvPython = Join-Path $projectRoot ".venv\Scripts\python.exe"
+if (Test-Path -LiteralPath $venvPython) {
+  try {
+    & $venvPython --version *> $null
+    if ($LASTEXITCODE -eq 0) { $python = $venvPython }
+  } catch {
+    $python = $null
+  }
+}
+
 $pythonCommand = Get-Command python.exe -ErrorAction SilentlyContinue
-if ($pythonCommand) {
+if (-not $python -and $pythonCommand) {
   try {
     & $pythonCommand.Source --version *> $null
     if ($LASTEXITCODE -eq 0) { $python = $pythonCommand.Source }
@@ -29,7 +40,6 @@ if ($pythonCommand) {
   }
 }
 
-$pythonArgs = @("-u", "app.py")
 if (-not $python) {
   $launcher = Get-Command py.exe -ErrorAction SilentlyContinue
   if ($launcher) {
@@ -53,7 +63,7 @@ $logPath = Join-Path $env:TEMP "smart-health-guide-backend.log"
 $errorLogPath = Join-Path $env:TEMP "smart-health-guide-backend-error.log"
 Start-Process -FilePath $python -ArgumentList $pythonArgs -WorkingDirectory $projectRoot -WindowStyle Hidden -RedirectStandardOutput $logPath -RedirectStandardError $errorLogPath
 
-for ($attempt = 0; $attempt -lt 30; $attempt++) {
+for ($attempt = 0; $attempt -lt 120; $attempt++) {
   Start-Sleep -Seconds 1
   if (Test-SmartHealthGuide) {
     Start-Process -FilePath $siteUrl

@@ -1220,16 +1220,16 @@ function evaluateDecisionTree() {
 
 // ==========================================
 // 5. Machine Learning Symptom Classifier
-// (Client-Side probabilistic fallback + Flask API integration)
+// (Weighted client-side fallback + Flask model API)
 // ==========================================
 
 const MULTILINGUAL_SYMPTOM_ALIASES = {
   en: {
-    "Minor Burns": ["burn", "burned", "burnt", "burning", "scald", "scalded", "kettle burn", "hot water burn", "skin is burning", "burning skin", "touched something hot"],
+    "Minor Burns": ["burn", "burned", "burnt", "scald", "scalded", "kettle burn", "hot water burn", "skin is burning", "burning skin", "touched something hot"],
     "Cuts and Wounds": ["cut", "paper cut", "scrape", "scratch", "wound", "cut my finger", "bleeding from a cut", "got hurt"],
     Nosebleeds: ["nosebleed", "nose bleed", "nose is bleeding", "blood from my nose", "bleeding nose"],
     Fever: ["fever", "feverish", "temperature", "hot body", "body feels hot", "shivering with chills"],
-    Headache: ["headache", "head ache", "head hurts", "head pain", "head is aching", "head paining", "migraine"],
+    Headache: ["headache", "head ache", "head hurts", "head pain", "head is aching", "head paining", "head is pounding", "head has been pounding", "head pounding", "pounding head", "pounding headache", "throbbing pain in my head", "migraine"],
     Sprains: ["sprain", "sprained", "twisted ankle", "ankle twisted", "twisted my ankle", "wrist twisted", "joint swollen"],
     "Insect Bites": ["insect bite", "bug bite", "mosquito bite", "mosquito", "bee sting", "bee stung", "wasp sting", "wasp stung", "insect sting", "itching after a bite"],
     "Mild Diarrhoea": ["diarrhoea", "diarrhea", "loose motion", "loose motions", "loose stools", "watery stool", "watery stools", "frequent loose stools", "stomach upset and loose motion"]
@@ -1277,11 +1277,11 @@ const MULTILINGUAL_SYMPTOM_ALIASES = {
 };
 
 const MULTILINGUAL_EMERGENCY_ALIASES = {
-  en: ["chest pain", "crushing chest", "cannot breathe", "can't breathe", "difficulty breathing", "shortness of breath", "breathless", "gasping for air", "unconscious", "passed out", "fainted", "heavy bleeding", "severe bleeding", "bleeding will not stop", "throat closing", "swollen throat", "blue lips", "stroke", "slurred speech", "104 f", "temperature above 104", "severe head injury", "stiff neck with high fever", "arterial bleeding", "gushing blood", "coughing blood", "vomiting blood", "anaphylaxis", "severe allergic reaction", "seizure", "convulsion"],
-  hi: ["सीने में दर्द", "छाती में दर्द", "सांस नहीं आ रही", "सांस लेने में तकलीफ", "सांस लेने में दिक्कत", "बेहोश", "होश नहीं", "बहुत खून बह", "खून नहीं रुक", "seene me dard", "chhati me dard", "saans nahi aa", "saans lene me dikkat", "behosh", "hosh nahi", "khoon nahi ruk"],
-  te: ["ఛాతీ నొప్పి", "ఊపిరి ఆడటం లేదు", "శ్వాస తీసుకోలేక", "శ్వాస తీసుకోవడంలో ఇబ్బంది", "స్పృహ కోల్పోయ", "అపస్మారక", "రక్తస్రావం ఆగడం లేదు", "chaati noppi", "oopiri aadatam ledu", "swaasa teesukoleka", "spruha kolpoya"],
-  ta: ["நெஞ்சு வலி", "மூச்சு விட முடியவில்லை", "மூச்சு திணறல்", "மூச்சு விடுவதில் சிரமம்", "நினைவிழந்த", "ரத்தம் நிற்கவில்லை", "nenju vali", "moochu vida mudiyavillai", "moochu thinral", "ninaivizhantha"],
-  kn: ["ಎದೆ ನೋವು", "ಉಸಿರಾಡಲು ಆಗುತ್ತಿಲ್ಲ", "ಉಸಿರಾಟದ ತೊಂದರೆ", "ಉಸಿರಾಡಲು ಕಷ್ಟ", "ಪ್ರಜ್ಞೆ ತಪ್ಪಿ", "ರಕ್ತಸ್ರಾವ ನಿಲ್ಲುತ್ತಿಲ್ಲ", "ede novu", "usiraadalu aaguttilla", "usiraatada tondare", "prajne tappi"]
+  en: ["chest pain", "pain in chest", "pain in my chest", "chest hurts", "chest pressure", "pressure in chest", "pressure in my chest", "chest tightness", "tightness in my chest", "crushing chest", "cannot breathe", "can't breathe", "unable to breathe", "difficulty breathing", "severe breathing difficulty", "shortness of breath", "breathless", "gasping for air", "struggling to breathe", "breathing stopped", "unconscious", "passed out", "not waking up", "fainted and not responding", "heavy bleeding", "bleeding heavily", "uncontrolled bleeding", "severe bleeding", "bleeding will not stop", "bleeding won't stop", "spurting blood", "gushing blood", "throat closing", "swollen throat", "swollen tongue", "blue lips", "face drooping", "one side weakness", "weakness on one side", "sudden weakness on one side", "stroke", "slurred speech", "104 f", "temperature above 104", "severe head injury", "stiff neck with high fever", "chemical burn", "electrical burn", "open fracture", "bone sticking out", "arterial bleeding", "coughing blood", "vomiting blood", "anaphylaxis", "severe allergic reaction", "seizure", "convulsion", "object stuck in eye", "object stuck in my eye", "object is stuck in my eye", "something embedded in eye", "something embedded in my eye", "something is embedded in my eye", "eye was pierced", "eye has been pierced", "eye puncture"],
+  hi: ["सीने में दर्द", "छाती में दर्द", "सांस नहीं आ रही", "सांस लेने में तकलीफ", "सांस लेने में दिक्कत", "बेहोश", "होश नहीं", "बहुत खून बह", "खून नहीं रुक", "चेहरा टेढ़ा", "बोलने में अचानक दिक्कत", "रासायनिक जलन", "विद्युत से जलना", "seene me dard", "chhati me dard", "saans nahi aa", "saans lene me dikkat", "behosh", "hosh nahi", "khoon nahi ruk"],
+  te: ["ఛాతీ నొప్పి", "ఊపిరి ఆడటం లేదు", "శ్వాస తీసుకోలేక", "శ్వాస తీసుకోవడంలో ఇబ్బంది", "స్పృహ కోల్పోయ", "అపస్మారక", "రక్తస్రావం ఆగడం లేదు", "ముఖం వంకర", "మాట్లాడలేక", "రసాయన కాలిన గాయం", "chaati noppi", "oopiri aadatam ledu", "swaasa teesukoleka", "spruha kolpoya"],
+  ta: ["நெஞ்சு வலி", "மூச்சு விட முடியவில்லை", "மூச்சு திணறல்", "மூச்சு விடுவதில் சிரமம்", "நினைவிழந்த", "ரத்தம் நிற்கவில்லை", "முகம் கோணல்", "பேச முடியவில்லை", "ரசாயன தீக்காயம்", "nenju vali", "moochu vida mudiyavillai", "moochu thinral", "ninaivizhantha"],
+  kn: ["ಎದೆ ನೋವು", "ಉಸಿರಾಡಲು ಆಗುತ್ತಿಲ್ಲ", "ಉಸಿರಾಟದ ತೊಂದರೆ", "ಉಸಿರಾಡಲು ಕಷ್ಟ", "ಪ್ರಜ್ಞೆ ತಪ್ಪಿ", "ರಕ್ತಸ್ರಾವ ನಿಲ್ಲುತ್ತಿಲ್ಲ", "ಮುಖ ಓರೆಯಾಗಿದೆ", "ಮಾತು ತೊದಲುತ್ತಿದೆ", "ರಾಸಾಯನಿಕ ಸುಟ್ಟ ಗಾಯ", "ede novu", "usiraadalu aaguttilla", "usiraatada tondare", "prajne tappi"]
 };
 
 const SYMPTOM_FUZZY_TERMS = {
@@ -1339,13 +1339,13 @@ const CLASSIFIER_COPY = {
     running: "Analyzing…",
     classify: "Analyze & Classify",
     resultTitle: "Possible First-Aid Topic Match",
-    confidence: "Model match score (not a probability)",
-    languageMatch: "Language-assisted symptom match",
+    confidence: "Match score out of 100 (not accuracy or probability)",
+    languageMatch: "Language-assisted match score (not accuracy)",
     guidance: "Educational First-Aid Guidance",
     alternatives: "Other possible matches:",
     disclaimer: "Educational guidance only. This is not a diagnosis or prescription.",
-    inconclusiveTitle: "I couldn't match those words to a guide yet.",
-    inconclusiveBody: "Try everyday words for what hurts, where it hurts, and what happened. You can write in English, Hindi, Telugu, Tamil, or Kannada.",
+    inconclusiveTitle: "A little more information will help.",
+    inconclusiveBody: "Tell us your main symptom, where it is, and when it started. You can write in English, Hindi, Telugu, Tamil, or Kannada.",
     emergencyTitle: "Possible emergency",
     emergencyBody: "Get emergency medical help now. Call 112 in India. Ambulance service 108 availability varies by location; use 112 if unsure. Do not wait for this tool."
   },
@@ -1375,8 +1375,8 @@ const CLASSIFIER_COPY = {
     guidance: "शैक्षिक प्राथमिक उपचार",
     alternatives: "अन्य संभावित मिलान:",
     disclaimer: "यह केवल शैक्षिक जानकारी है, निदान या दवा की सलाह नहीं।",
-    inconclusiveTitle: "इन शब्दों से सही गाइड नहीं मिली।",
-    inconclusiveBody: "आसान शब्दों में बताएं कि कहां दर्द है और क्या हुआ। हिंदी या अंग्रेज़ी में भी लिख सकते हैं।",
+    inconclusiveTitle: "थोड़ी और जानकारी से मदद मिलेगी।",
+    inconclusiveBody: "मुख्य लक्षण, उसका स्थान और शुरू होने का समय बताएं।",
     emergencyTitle: "संभावित आपात स्थिति",
     emergencyBody: "अभी आपातकालीन चिकित्सा सहायता लें। भारत में 112 पर कॉल करें। 108 एम्बुलेंस सेवा की उपलब्धता स्थान के अनुसार बदलती है। इस टूल का इंतज़ार न करें।"
   },
@@ -1406,8 +1406,8 @@ const CLASSIFIER_COPY = {
     guidance: "విద్యా ప్రయోజనాల ప్రథమ చికిత్స",
     alternatives: "ఇతర అవకాశాలు:",
     disclaimer: "ఇది విద్యా సమాచారం మాత్రమే; వైద్య నిర్ధారణ లేదా మందుల సలహా కాదు.",
-    inconclusiveTitle: "ఈ పదాలతో సరైన గైడ్ కనుగొనలేకపోయాము.",
-    inconclusiveBody: "ఎక్కడ నొప్పి ఉంది, ఏమి జరిగిందో సులభమైన పదాల్లో చెప్పండి. తెలుగు లేదా ఇంగ్లీష్‌లో రాయవచ్చు.",
+    inconclusiveTitle: "మరింత సమాచారం సహాయపడుతుంది.",
+    inconclusiveBody: "ప్రధాన లక్షణం, అది ఎక్కడ ఉంది, ఎప్పుడు మొదలైందో చెప్పండి.",
     emergencyTitle: "అత్యవసర పరిస్థితి కావచ్చు",
     emergencyBody: "వెంటనే అత్యవసర వైద్య సహాయం పొందండి. భారతదేశంలో 112కు కాల్ చేయండి. 108 అంబులెన్స్ సేవ ప్రాంతాన్ని బట్టి మారుతుంది. ఈ సాధనం కోసం వేచి ఉండకండి."
   },
@@ -1437,8 +1437,8 @@ const CLASSIFIER_COPY = {
     guidance: "கல்விக்கான முதலுதவி வழிகாட்டல்",
     alternatives: "மற்ற சாத்தியமான பொருத்தங்கள்:",
     disclaimer: "இது கல்வித் தகவல் மட்டுமே; மருத்துவ நோயறிதலோ மருந்து ஆலோசனையோ அல்ல.",
-    inconclusiveTitle: "இந்தச் சொற்களுக்குப் பொருத்தமான வழிகாட்டி கிடைக்கவில்லை.",
-    inconclusiveBody: "எங்கு வலிக்கிறது, என்ன நடந்தது என்பதை எளிய சொற்களில் கூறுங்கள். தமிழிலோ ஆங்கிலத்திலோ எழுதலாம்.",
+    inconclusiveTitle: "சிறிது கூடுதல் தகவல் உதவும்.",
+    inconclusiveBody: "முக்கிய அறிகுறி, அது இருக்கும் இடம், எப்போது தொடங்கியது என்பதைச் சொல்லுங்கள்.",
     emergencyTitle: "அவசரநிலையாக இருக்கலாம்",
     emergencyBody: "உடனடியாக அவசர மருத்துவ உதவியைப் பெறுங்கள். இந்தியாவில் 112-ஐ அழைக்கவும். 108 ஆம்புலன்ஸ் சேவை இடத்தைப் பொறுத்து மாறலாம். இந்தக் கருவிக்காகக் காத்திருக்க வேண்டாம்."
   },
@@ -1468,15 +1468,117 @@ const CLASSIFIER_COPY = {
     guidance: "ಶೈಕ್ಷಣಿಕ ಪ್ರಥಮ ಚಿಕಿತ್ಸಾ ಮಾರ್ಗದರ್ಶನ",
     alternatives: "ಇತರ ಸಾಧ್ಯತೆಗಳು:",
     disclaimer: "ಇದು ಶೈಕ್ಷಣಿಕ ಮಾಹಿತಿ ಮಾತ್ರ; ವೈದ್ಯಕೀಯ ರೋಗನಿರ್ಣಯ ಅಥವಾ ಔಷಧ ಸಲಹೆಯಲ್ಲ.",
-    inconclusiveTitle: "ಈ ಪದಗಳಿಗೆ ಸೂಕ್ತ ಮಾರ್ಗದರ್ಶಿ ಸಿಗಲಿಲ್ಲ.",
-    inconclusiveBody: "ಎಲ್ಲಿ ನೋವು ಇದೆ ಮತ್ತು ಏನಾಯಿತು ಎಂದು ಸರಳ ಪದಗಳಲ್ಲಿ ತಿಳಿಸಿ. ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಬರೆಯಬಹುದು.",
+    inconclusiveTitle: "ಇನ್ನಷ್ಟು ಮಾಹಿತಿ ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
+    inconclusiveBody: "ಮುಖ್ಯ ಲಕ್ಷಣ, ಅದರ ಸ್ಥಳ ಮತ್ತು ಅದು ಯಾವಾಗ ಪ್ರಾರಂಭವಾಯಿತು ಎಂದು ತಿಳಿಸಿ.",
     emergencyTitle: "ತುರ್ತು ಪರಿಸ್ಥಿತಿ ಇರಬಹುದು",
     emergencyBody: "ತಕ್ಷಣ ತುರ್ತು ವೈದ್ಯಕೀಯ ಸಹಾಯ ಪಡೆಯಿರಿ. ಭಾರತದಲ್ಲಿ 112ಕ್ಕೆ ಕರೆ ಮಾಡಿ. 108 ಆಂಬ್ಯುಲೆನ್ಸ್ ಸೇವೆ ಸ್ಥಳದಿಂದ ಸ್ಥಳಕ್ಕೆ ಬದಲಾಗುತ್ತದೆ. ಈ ಉಪಕರಣಕ್ಕಾಗಿ ಕಾಯಬೇಡಿ."
   }
 };
 
+const CLASSIFIER_RESULT_COPY = {
+  en: {
+    healthIssue: "Identified health issue",
+    classificationConfidence: "Classification confidence",
+    high: "High classification confidence",
+    good: "Good classification confidence",
+    uncertain: "Uncertain classification — please answer the follow-up",
+    insufficient: "Insufficient information — please clarify",
+    category: "Category",
+    riskLevel: "Risk level",
+    recognizedSymptoms: "Recognized symptoms",
+    firstAid: "Possible first aid",
+    doNot: "What NOT to do",
+    doctor: "When to seek medical care",
+    followUp: "Follow-up question",
+    emergency: "Possible emergency — act now",
+    call112: "Call 112 now",
+    scoreNote: "This score reflects text classification only. It is not a diagnosis, medical probability, or measure of injury severity.",
+    moreDetails: "Please describe the main symptom, where it is, and when it started."
+  },
+  hi: {
+    healthIssue: "पहचानी गई स्वास्थ्य समस्या",
+    classificationConfidence: "वर्गीकरण का विश्वास स्तर",
+    high: "उच्च वर्गीकरण विश्वास",
+    good: "अच्छा वर्गीकरण विश्वास",
+    uncertain: "वर्गीकरण अनिश्चित — कृपया आगे के प्रश्न का उत्तर दें",
+    insufficient: "जानकारी कम है — कृपया स्पष्ट करें",
+    category: "श्रेणी",
+    riskLevel: "जोखिम स्तर",
+    recognizedSymptoms: "पहचाने गए लक्षण",
+    firstAid: "संभावित प्राथमिक उपचार",
+    doNot: "क्या न करें",
+    doctor: "चिकित्सा सहायता कब लें",
+    followUp: "आगे का प्रश्न",
+    emergency: "संभावित आपात स्थिति — अभी कार्रवाई करें",
+    call112: "अभी 112 पर कॉल करें",
+    scoreNote: "यह स्कोर केवल पाठ वर्गीकरण दर्शाता है। यह निदान, चिकित्सा संभावना या चोट की गंभीरता का माप नहीं है।",
+    moreDetails: "मुख्य लक्षण, उसका स्थान और शुरू होने का समय बताएं।"
+  },
+  te: {
+    healthIssue: "గుర్తించిన ఆరోగ్య సమస్య",
+    classificationConfidence: "వర్గీకరణ నమ్మకం",
+    high: "అధిక వర్గీకరణ నమ్మకం",
+    good: "మంచి వర్గీకరణ నమ్మకం",
+    uncertain: "వర్గీకరణ అనిశ్చితం — దయచేసి తదుపరి ప్రశ్నకు సమాధానం ఇవ్వండి",
+    insufficient: "సమాచారం సరిపోలేదు — మరింత వివరించండి",
+    category: "వర్గం",
+    riskLevel: "ప్రమాద స్థాయి",
+    recognizedSymptoms: "గుర్తించిన లక్షణాలు",
+    firstAid: "సంభావ్య ప్రథమ చికిత్స",
+    doNot: "చేయకూడనివి",
+    doctor: "వైద్య సహాయం ఎప్పుడు పొందాలి",
+    followUp: "తదుపరి ప్రశ్న",
+    emergency: "అత్యవసర పరిస్థితి కావచ్చు — వెంటనే చర్య తీసుకోండి",
+    call112: "ఇప్పుడే 112కు కాల్ చేయండి",
+    scoreNote: "ఈ స్కోరు వచన వర్గీకరణను మాత్రమే సూచిస్తుంది. ఇది వైద్య నిర్ధారణ, సంభావ్యత లేదా గాయం తీవ్రత కాదు.",
+    moreDetails: "ప్రధాన లక్షణం, అది ఎక్కడ ఉంది, ఎప్పుడు మొదలైందో వివరించండి."
+  },
+  ta: {
+    healthIssue: "கண்டறியப்பட்ட உடல்நலப் பிரச்சினை",
+    classificationConfidence: "வகைப்பாட்டு நம்பிக்கை",
+    high: "உயர் வகைப்பாட்டு நம்பிக்கை",
+    good: "நல்ல வகைப்பாட்டு நம்பிக்கை",
+    uncertain: "வகைப்பாடு உறுதியில்லை — தொடர்க் கேள்விக்கு பதிலளிக்கவும்",
+    insufficient: "தகவல் போதவில்லை — மேலும் தெளிவுபடுத்தவும்",
+    category: "வகை",
+    riskLevel: "ஆபத்து நிலை",
+    recognizedSymptoms: "அடையாளம் காணப்பட்ட அறிகுறிகள்",
+    firstAid: "சாத்தியமான முதலுதவி",
+    doNot: "செய்யக்கூடாதவை",
+    doctor: "மருத்துவ உதவியை எப்போது பெறுவது",
+    followUp: "தொடர்க் கேள்வி",
+    emergency: "அவசரநிலையாக இருக்கலாம் — உடனே செயல்படுங்கள்",
+    call112: "இப்போதே 112-ஐ அழைக்கவும்",
+    scoreNote: "இந்த மதிப்பெண் உரை வகைப்பாட்டை மட்டுமே குறிக்கிறது. இது நோயறிதல், மருத்துவ நிகழ்தகவு அல்லது காயத்தின் தீவிரம் அல்ல.",
+    moreDetails: "முக்கிய அறிகுறி, அது இருக்கும் இடம், எப்போது தொடங்கியது என்பதைச் சொல்லுங்கள்."
+  },
+  kn: {
+    healthIssue: "ಗುರುತಿಸಿದ ಆರೋಗ್ಯ ಸಮಸ್ಯೆ",
+    classificationConfidence: "ವರ್ಗೀಕರಣ ವಿಶ್ವಾಸ",
+    high: "ಹೆಚ್ಚಿನ ವರ್ಗೀಕರಣ ವಿಶ್ವಾಸ",
+    good: "ಉತ್ತಮ ವರ್ಗೀಕರಣ ವಿಶ್ವಾಸ",
+    uncertain: "ವರ್ಗೀಕರಣ ಖಚಿತವಿಲ್ಲ — ದಯವಿಟ್ಟು ಮುಂದಿನ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿ",
+    insufficient: "ಮಾಹಿತಿ ಸಾಕಾಗಿಲ್ಲ — ದಯವಿಟ್ಟು ಸ್ಪಷ್ಟಪಡಿಸಿ",
+    category: "ವರ್ಗ",
+    riskLevel: "ಅಪಾಯದ ಮಟ್ಟ",
+    recognizedSymptoms: "ಗುರುತಿಸಿದ ಲಕ್ಷಣಗಳು",
+    firstAid: "ಸಂಭಾವ್ಯ ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ",
+    doNot: "ಮಾಡಬಾರದದ್ದು",
+    doctor: "ವೈದ್ಯಕೀಯ ನೆರವು ಯಾವಾಗ ಪಡೆಯಬೇಕು",
+    followUp: "ಮುಂದಿನ ಪ್ರಶ್ನೆ",
+    emergency: "ತುರ್ತು ಪರಿಸ್ಥಿತಿ ಇರಬಹುದು — ಈಗಲೇ ಕ್ರಮ ಕೈಗೊಳ್ಳಿ",
+    call112: "ಈಗಲೇ 112ಕ್ಕೆ ಕರೆ ಮಾಡಿ",
+    scoreNote: "ಈ ಅಂಕವು ಪಠ್ಯ ವರ್ಗೀಕರಣವನ್ನು ಮಾತ್ರ ಸೂಚಿಸುತ್ತದೆ. ಇದು ವೈದ್ಯಕೀಯ ರೋಗನಿರ್ಣಯ, ಸಂಭವನೀಯತೆ ಅಥವಾ ಗಾಯದ ತೀವ್ರತೆಯ ಅಳತೆ ಅಲ್ಲ.",
+    moreDetails: "ಮುಖ್ಯ ಲಕ್ಷಣ, ಅದರ ಸ್ಥಳ ಮತ್ತು ಅದು ಯಾವಾಗ ಪ್ರಾರಂಭವಾಯಿತು ಎಂದು ತಿಳಿಸಿ."
+  }
+};
+
 function getClassifierCopy(lang = currentLang) {
   return CLASSIFIER_COPY[lang] || CLASSIFIER_COPY.en;
+}
+
+function getClassifierResultCopy(lang = currentLang) {
+  return CLASSIFIER_RESULT_COPY[lang] || CLASSIFIER_RESULT_COPY.en;
 }
 
 function normalizeSymptomText(text) {
@@ -1495,6 +1597,24 @@ function symptomPhraseMatches(text, phrase) {
   if (!normalizedPhrase) return false;
   if (/[^\u0000-\u007f]/.test(normalizedPhrase)) return text.includes(normalizedPhrase);
   return (` ${text} `).includes(` ${normalizedPhrase} `);
+}
+
+function symptomPhraseIsNegated(text, phrase) {
+  const normalizedText = normalizeSymptomText(text);
+  const normalizedPhrase = normalizeSymptomText(phrase);
+  const phraseIndex = normalizedText.indexOf(normalizedPhrase);
+  if (!normalizedPhrase || phraseIndex < 0) return false;
+
+  const precedingClause = normalizedText.slice(0, phraseIndex)
+    .split(/\b(?:and|but|however|although|except|yet|just|instead|rather)\b/)
+    .pop();
+  const negation = /(?:^|\s)(?:no|not|never|without|denies?|denied|don\s+t|doesn\s+t|didn\s+t|isn\s+t|aren\s+t|wasn\s+t|weren\s+t|haven\s+t|hasn\s+t|hadn\s+t|free of|absence of|negative for|नहीं|नही|లేదు|కాదు|இல்லை|இல்ல|ಇಲ್ಲ)(?:\s+\S+){0,3}\s*$/iu;
+  if (negation.test(precedingClause) && !/\bnot only\s*$/i.test(precedingClause)) return true;
+
+  const followingClause = normalizedText.slice(phraseIndex + normalizedPhrase.length)
+    .split(/\b(?:but|however|although|except|yet|just|instead|rather)\b/)
+    .shift();
+  return /^\s*(?:(?:is|are)\s+)?(?:absent|not present|gone|नहीं|नही|లేదు|లేవు|కాదు|இல்லை|இல்ல|வரவில்லை|இருக்கவில்லை|ಇಲ್ಲ|ಆಗಿಲ್ಲ)(?:\s|$)/u.test(followingClause);
 }
 
 function editDistanceAtMostOne(first, second) {
@@ -1528,11 +1648,17 @@ function analyzeSymptomDescription(text) {
 
   Object.entries(MULTILINGUAL_SYMPTOM_ALIASES).forEach(([language, categories]) => {
     Object.entries(categories).forEach(([category, phrases]) => {
-      const matches = phrases.filter(phrase => symptomPhraseMatches(normalizedText, phrase));
+      const matches = phrases.filter(phrase =>
+        symptomPhraseMatches(normalizedText, phrase) && !symptomPhraseIsNegated(normalizedText, phrase)
+      );
       if (!matches.length) return;
       matchedCategories.add(category);
-      categoryScores.set(category, (categoryScores.get(category) || 0) + matches.length);
-      languageScores.set(language, (languageScores.get(language) || 0) + matches.length);
+      const evidence = matches.reduce((score, phrase) => {
+        const words = normalizeSymptomText(phrase).split(" ").length;
+        return score + 1 + Math.min(words - 1, 3) * 0.25;
+      }, 0);
+      categoryScores.set(category, (categoryScores.get(category) || 0) + evidence);
+      languageScores.set(language, (languageScores.get(language) || 0) + evidence);
     });
   });
 
@@ -1541,7 +1667,7 @@ function analyzeSymptomDescription(text) {
     for (const word of englishWords) {
       if (word.length < 5) continue;
       const fuzzyTerm = terms.find(term => word !== term && editDistanceAtMostOne(word, term));
-      if (fuzzyTerm) {
+      if (fuzzyTerm && !symptomPhraseIsNegated(normalizedText, word)) {
         matchedCategories.add(category);
         categoryScores.set(category, (categoryScores.get(category) || 0) + 1);
         languageScores.set("en", (languageScores.get("en") || 0) + 1);
@@ -1550,8 +1676,10 @@ function analyzeSymptomDescription(text) {
     }
   });
 
-  const emergency = Object.entries(MULTILINGUAL_EMERGENCY_ALIASES)
-    .some(([, phrases]) => phrases.some(phrase => symptomPhraseMatches(normalizedText, phrase)));
+  const emergencyMatches = Object.values(MULTILINGUAL_EMERGENCY_ALIASES)
+    .flat()
+    .filter(phrase => symptomPhraseMatches(normalizedText, phrase) && !symptomPhraseIsNegated(normalizedText, phrase));
+  const emergency = emergencyMatches.length > 0;
   const scriptLanguage = /[\u0900-\u097f]/.test(normalizedText) ? "hi"
     : /[\u0c00-\u0c7f]/.test(normalizedText) ? "te"
       : /[\u0b80-\u0bff]/.test(normalizedText) ? "ta"
@@ -1560,6 +1688,12 @@ function analyzeSymptomDescription(text) {
   const needsLanguageNormalization = Boolean(scriptLanguage || usedFuzzyMatch || matchedLanguages.some(([language]) => language !== "en"));
   const language = scriptLanguage || (matchedLanguages[0] && matchedLanguages[0][0] !== "en" ? matchedLanguages[0][0] : currentLang);
   const sortedCategories = Array.from(categoryScores.entries()).sort((a, b) => b[1] - a[1]);
+  const totalEvidence = sortedCategories.reduce((total, [, score]) => total + score, 0);
+  const topEvidence = sortedCategories[0] ? sortedCategories[0][1] : 0;
+  const evidenceShare = totalEvidence ? topEvidence / totalEvidence : 0;
+  const matchScore = topEvidence
+    ? Math.max(50, Math.min(95, Math.round(50 + Math.min(topEvidence, 4) * 8 + evidenceShare * 12 - (usedFuzzyMatch ? 10 : 0))))
+    : null;
   const canonicalHints = emergency
     ? "emergency chest pain breathing difficulty unconscious heavy bleeding"
     : sortedCategories.map(([category]) => SYMPTOM_CANONICAL_TERMS[category]).filter(Boolean).join(" ");
@@ -1567,10 +1701,12 @@ function analyzeSymptomDescription(text) {
   return {
     language,
     emergency,
+    emergencyMatches,
     usedFuzzyMatch,
     needsLanguageNormalization,
     primaryCategory: emergency ? "Emergency / Urgent Medical Condition" : (sortedCategories[0] ? sortedCategories[0][0] : null),
     matchedCategories: sortedCategories.map(([category]) => category),
+    matchScore,
     normalizedText: canonicalHints && needsLanguageNormalization ? `${text} ${canonicalHints}` : text
   };
 }
@@ -1588,7 +1724,7 @@ const ML_CATEGORIES = [
   "Emergency / Urgent Medical Condition"
 ];
 
-// Rich token dictionary with category weights for the in-browser ML inference
+// Symptom-term weights for the in-browser fallback classifier
 const ML_TOKEN_WEIGHTS = {
   // Burns
   "burn": { "Minor Burns": 8, "Emergency / Urgent Medical Condition": 2 },
@@ -1620,20 +1756,17 @@ const ML_TOKEN_WEIGHTS = {
 
   // Nosebleeds
   "nosebleed": { "Nosebleeds": 10 },
-  "nose": { "Nosebleeds": 8 },
-  "nostril": { "Nosebleeds": 8 },
-  "nostrils": { "Nosebleeds": 8 },
+  "nose bleed": { "Nosebleeds": 10 },
+  "nose is bleeding": { "Nosebleeds": 10 },
+  "blood from my nose": { "Nosebleeds": 10 },
+  "bleeding nose": { "Nosebleeds": 10 },
+  "nostril bleeding": { "Nosebleeds": 9 },
   "epistaxis": { "Nosebleeds": 10 },
-  "pinching": { "Nosebleeds": 7 },
-  "nasal": { "Nosebleeds": 8 },
 
   // Fever
   "fever": { "Fever": 9, "Emergency / Urgent Medical Condition": 1 },
   "feverish": { "Fever": 8 },
   "temperature": { "Fever": 7 },
-  "100": { "Fever": 7 },
-  "101": { "Fever": 8 },
-  "102": { "Fever": 8 },
   "104": { "Emergency / Urgent Medical Condition": 9 },
   "shivering": { "Fever": 7 },
   "chills": { "Fever": 7 },
@@ -1641,7 +1774,11 @@ const ML_TOKEN_WEIGHTS = {
 
   // Headache
   "headache": { "Headache": 9 },
-  "head": { "Headache": 6, "Nosebleeds": 1 },
+  "head ache": { "Headache": 9 },
+  "head hurts": { "Headache": 8 },
+  "head pain": { "Headache": 8 },
+  "head is pounding": { "Headache": 8 },
+  "pounding headache": { "Headache": 9 },
   "forehead": { "Headache": 7 },
   "temple": { "Headache": 7 },
   "temples": { "Headache": 7 },
@@ -1658,8 +1795,6 @@ const ML_TOKEN_WEIGHTS = {
   "twist": { "Sprains": 8 },
   "ankle": { "Sprains": 9 },
   "wrist": { "Sprains": 8 },
-  "swelling": { "Sprains": 5, "Insect Bites": 3, "Minor Burns": 2 },
-  "swollen": { "Sprains": 5, "Insect Bites": 3 },
   "limp": { "Sprains": 7 },
   "joint": { "Sprains": 7 },
   "rice": { "Sprains": 6 },
@@ -1673,8 +1808,6 @@ const ML_TOKEN_WEIGHTS = {
   "bee": { "Insect Bites": 8 },
   "wasp": { "Insect Bites": 8 },
   "sting": { "Insect Bites": 9 },
-  "itching": { "Insect Bites": 7 },
-  "itchy": { "Insect Bites": 7 },
   "welt": { "Insect Bites": 7 },
 
   // Diarrhoea
@@ -1687,11 +1820,9 @@ const ML_TOKEN_WEIGHTS = {
   "cramps": { "Mild Diarrhoea": 6 },
   "ors": { "Mild Diarrhoea": 8 },
   "mess food": { "Mild Diarrhoea": 7 },
-  "stomach": { "Mild Diarrhoea": 6 },
 
   // Critical Red Flags
   "chest pain": { "Emergency / Urgent Medical Condition": 12 },
-  "chest": { "Emergency / Urgent Medical Condition": 6 },
   "unconscious": { "Emergency / Urgent Medical Condition": 12 },
   "passed out": { "Emergency / Urgent Medical Condition": 12 },
   "fainted": { "Emergency / Urgent Medical Condition": 10 },
@@ -1736,13 +1867,30 @@ function prepareClassifierResult(result, analysis) {
     response.low_confidence = false;
     response.is_emergency = true;
     response.predicted_category = copy.emergencyTitle;
+    response.issue = result.issue || (analysis.emergencyMatches.length ? analysis.emergencyMatches[0] : copy.emergencyTitle);
+    response.category = "Emergency concern";
+    response.risk_level = "Emergency — call 112 now";
     response.educational_guidance = copy.emergencyBody;
-    response.confidence_score = null;
+    response.confidence_score = 96;
+    response.confidence_label = "High classification confidence";
     response.classification_method = "emergency";
+    response.recognized_symptoms = analysis.emergencyMatches.length
+      ? analysis.emergencyMatches.slice(0, 3)
+      : (response.recognized_symptoms || ["A possible emergency warning sign was described."]);
+    response.first_aid = response.first_aid || ["Call India's emergency number 112 now; do not wait for this tool.", "Get someone nearby to stay with the person."];
+    response.what_not_to_do = response.what_not_to_do || ["Do not delay professional emergency care."];
+    response.when_to_seek_care = ["Get immediate professional emergency medical assistance now."];
+    response.emergency_warning = copy.emergencyBody;
     return response;
   }
 
-  const matchedCategory = analysis.primaryCategory;
+  if (result.is_emergency || result.predicted_category === "Emergency / Urgent Medical Condition") {
+    return response;
+  }
+
+  const matchedCategory = SYMPTOM_CATEGORY_IDS[result.predicted_category]
+    ? result.predicted_category
+    : analysis.primaryCategory;
   if (!matchedCategory || !SYMPTOM_CATEGORY_IDS[matchedCategory]) return response;
 
   const matchedProblem = getLocalizedClassifierProblem(matchedCategory, analysis.language);
@@ -1754,11 +1902,18 @@ function prepareClassifierResult(result, analysis) {
   response.educational_guidance = matchedProblem
     ? matchedProblem.immediate_steps.slice(0, 3).join(" ")
     : result.educational_guidance;
+  response.issue = matchedProblem ? matchedProblem.title : (result.issue || matchedCategory);
+  if (matchedProblem) {
+    response.first_aid = matchedProblem.immediate_steps;
+    response.what_not_to_do = matchedProblem.things_to_avoid;
+    response.when_to_seek_care = matchedProblem.when_to_visit_doctor;
+    response.recognized_symptoms = response.recognized_symptoms || matchedProblem.common_symptoms.slice(0, 3);
+  }
   response.low_confidence = false;
 
   if (needsLanguageMatch) {
     response.classification_method = "language-assisted";
-    response.confidence_score = null;
+    response.confidence_score = analysis.matchScore || response.confidence_score || 80;
     response.alternatives = analysis.matchedCategories
       .filter(category => category !== matchedCategory && SYMPTOM_CATEGORY_IDS[category])
       .slice(0, 2)
@@ -1766,6 +1921,85 @@ function prepareClassifierResult(result, analysis) {
   }
 
   return response;
+}
+
+function getImmediateEmergencyClassification(text, analysis) {
+  const normalizedText = normalizeSymptomText(text);
+  const hasAny = phrases => phrases.some(phrase =>
+    symptomPhraseMatches(normalizedText, phrase) && !symptomPhraseIsNegated(normalizedText, phrase)
+  );
+  const emergencies = [
+    {
+      aliases: ["heavy bleeding", "bleeding heavily", "uncontrolled bleeding", "bleeding will not stop", "bleeding won't stop", "spurting blood", "gushing blood"],
+      issue: "Heavy or uncontrolled bleeding",
+      firstAid: ["Call 112 now; get someone nearby to help.", "Apply firm, continuous direct pressure with clean gauze or cloth. If blood comes through, add more cloth without removing the first layer."],
+      avoid: ["Do not remove an embedded object or delay emergency help."]
+    },
+    {
+      aliases: ["cannot breathe", "can't breathe", "unable to breathe", "severe breathing difficulty", "shortness of breath", "gasping for air", "struggling to breathe"],
+      issue: "Severe breathing difficulty",
+      firstAid: ["Call 112 now and get someone to stay with the person.", "Help them sit in the position that makes breathing easiest; use only their prescribed rescue medicine if they have one."],
+      avoid: ["Do not force food or drink or leave the person alone."]
+    },
+    {
+      aliases: ["chest pain", "pain in my chest", "chest hurts", "crushing chest", "chest pressure"],
+      issue: "Chest pain",
+      firstAid: ["Call 112 now for new, severe, or persistent chest pain.", "Stop exertion and rest while help is arranged."],
+      avoid: ["Do not drive yourself or delay care to see whether the pain passes."]
+    },
+    {
+      aliases: ["throat closing", "swollen throat", "swollen tongue", "anaphylaxis", "severe allergic reaction"],
+      issue: "Possible severe allergic reaction",
+      firstAid: ["Call 112 immediately.", "If the person has their prescribed adrenaline auto-injector, help them use it as directed."],
+      avoid: ["Do not wait to see whether throat or tongue swelling improves."]
+    },
+    {
+      aliases: ["unconscious", "unresponsive", "not waking up", "passed out", "seizure", "face drooping", "stroke", "slurred speech", "one side weakness", "weakness on one side", "sudden weakness on one side"],
+      issue: "Possible consciousness or stroke warning sign",
+      firstAid: ["Call 112 immediately.", "Keep the person safe and monitor breathing. For a seizure, protect them from nearby hazards."],
+      avoid: ["Do not give anything by mouth, restrain a seizure, or put anything in the person's mouth."]
+    },
+    {
+      aliases: ["chemical burn", "electrical burn", "severe burn", "large burn", "deep burn", "burn on face", "charred burn"],
+      issue: "Serious burn",
+      firstAid: ["Call 112 for a severe, extensive, electrical, or chemical burn.", "For a heat burn, cool with cool running water while help is arranged."],
+      avoid: ["Do not use ice, creams, butter, or toothpaste; do not pull away clothing stuck to the burn."]
+    },
+    {
+      aliases: ["severe head injury", "open fracture", "bone sticking out", "major injury", "serious accident"],
+      issue: "Severe injury",
+      firstAid: ["Call 112 and get someone nearby to help.", "Keep the injured person still and support the injured area in the position found."],
+      avoid: ["Do not straighten a deformity or move someone with a possible spine injury unless there is immediate danger."]
+    },
+    {
+      aliases: ["object stuck in eye", "object stuck in my eye", "object is stuck in my eye", "something embedded in eye", "something embedded in my eye", "something is embedded in my eye", "eye was pierced", "eye has been pierced", "eye puncture"],
+      issue: "Penetrating eye injury",
+      firstAid: ["Call 112 now and get emergency medical care.", "Protect the eye without pressing on it and keep the person still while help is arranged."],
+      avoid: ["Do not rub the eye, press on it, or remove an embedded object."]
+    }
+  ];
+  const matched = emergencies.find(rule => hasAny(rule.aliases));
+  const issue = matched ? matched.issue : "Possible emergency warning sign";
+  const copy = getClassifierCopy(analysis.language);
+
+  return {
+    success: true,
+    issue,
+    category: "Emergency concern",
+    predicted_category: "Emergency / Urgent Medical Condition",
+    confidence_score: 96,
+    confidence_label: "High classification confidence",
+    classification_method: "emergency red-flag recognition",
+    low_confidence: false,
+    is_emergency: true,
+    risk_level: "Emergency — call 112 now",
+    recognized_symptoms: analysis.emergencyMatches.slice(0, 4),
+    first_aid: matched ? matched.firstAid : ["Call India's emergency number 112 now; do not wait for this tool.", "Get someone nearby to stay with the person."],
+    what_not_to_do: matched ? matched.avoid : ["Do not delay professional emergency care."],
+    when_to_seek_care: ["Get immediate professional emergency medical assistance now."],
+    emergency_warning: copy.emergencyBody,
+    disclaimer: "Educational classification only. Not a diagnosis, clinical probability, or measure of injury severity."
+  };
 }
 
 async function runAiClassification() {
@@ -1791,12 +2025,7 @@ async function runAiClassification() {
     let prediction;
 
     if (analysis.emergency) {
-      prediction = {
-        success: true,
-        predicted_category: "Emergency / Urgent Medical Condition",
-        is_emergency: true,
-        confidence_score: null
-      };
+      prediction = getImmediateEmergencyClassification(rawText, analysis);
     } else {
       try {
         const response = await fetch('/api/classify', {
@@ -1822,7 +2051,7 @@ async function runAiClassification() {
   }
 }
 
-// Client-Side Naive Bayes / Probabilistic Term Vector Classifier
+// Client-Side Weighted Symptom-Matching Fallback
 function clientSidePredict(text) {
   const lower = normalizeSymptomText(text);
   const scores = {};
@@ -1830,17 +2059,22 @@ function clientSidePredict(text) {
 
   // Check emergency keywords explicitly
   const criticalWords = [
-    "chest pain", "unconscious", "passed out", "unresponsive", "arterial",
+    "chest pain", "pain in chest", "pain in my chest", "chest hurts", "chest pressure", "pressure in chest",
+    "pressure in my chest", "chest tightness", "tightness in my chest", "unconscious", "passed out", "unresponsive", "arterial",
     "spurting", "gasping for air", "blue lips", "anaphylaxis", "cannot breathe",
-    "slurred speech", "104 f", "charred burn"
+    "can't breathe", "unable to breathe", "slurred speech", "104 f", "charred burn"
   ];
-  const isEmergencyOverride = criticalWords.some(w => lower.includes(w));
+  const isEmergencyOverride = criticalWords.some(w =>
+    symptomPhraseMatches(lower, w) && !symptomPhraseIsNegated(lower, w)
+  );
 
   let matchedTokens = 0;
+  const matchedEvidence = [];
 
   for (const [token, categoryWeights] of Object.entries(ML_TOKEN_WEIGHTS)) {
-    if (symptomPhraseMatches(lower, token)) {
+    if (symptomPhraseMatches(lower, token) && !symptomPhraseIsNegated(lower, token)) {
       matchedTokens++;
+      matchedEvidence.push(token);
       for (const [cat, w] of Object.entries(categoryWeights)) {
         scores[cat] = (scores[cat] || 0) + w;
       }
@@ -1858,9 +2092,19 @@ function clientSidePredict(text) {
     return {
       success: true,
       low_confidence: true,
-      confidence_score: Math.min(28.4, Math.round(rawProb * 100 * 10) / 10),
-      message: "Unable to provide reliable guidance. Please consult a qualified healthcare professional.",
-      predicted_category: "Inconclusive / Low Confidence"
+      issue: "More information needed",
+      category: "Unclear health concern",
+      predicted_category: "Inconclusive / Low Confidence",
+      confidence_score: 20,
+      confidence_label: "Insufficient information",
+      classification_method: "clarification fallback",
+      risk_level: "Unable to assess from the description",
+      recognized_symptoms: [],
+      first_aid: [],
+      what_not_to_do: [],
+      when_to_seek_care: ["Seek urgent medical help for severe symptoms or any emergency warning sign."],
+      follow_up_question: "What is the main symptom, where do you feel it, and when did it start?",
+      message: "Please add a little more detail so this tool can select relevant educational guidance."
     };
   }
 
@@ -1878,16 +2122,29 @@ function clientSidePredict(text) {
     : "Monitor closely, rest, hydrate, and seek medical examination if symptoms persist.";
 
   const isEmergency = chosenCategory === "Emergency / Urgent Medical Condition";
+  const confidenceScore = isEmergency ? 96 : matchScore;
 
   return {
     success: true,
     low_confidence: false,
     predicted_category: chosenCategory,
-    confidence_score: isEmergency ? null : matchScore,
+    issue: problemItem ? problemItem.title : chosenCategory,
+    category: isEmergency ? "Emergency concern" : chosenCategory,
+    confidence_score: confidenceScore,
+    confidence_label: confidenceScore >= 90 ? "High classification confidence" : "Good classification confidence",
+    classification_method: "in-browser symptom matching",
     is_emergency: isEmergency,
+    risk_level: isEmergency ? "Emergency — call 112 now" : "Needs assessment; severity is not determined by this score.",
+    recognized_symptoms: matchedEvidence.slice(0, 5),
+    first_aid: isEmergency ? ["Call India's emergency number 112 now; do not wait for this tool."] : (problemItem ? problemItem.immediate_steps.slice(0, 3) : [guidance]),
+    what_not_to_do: problemItem ? problemItem.things_to_avoid.slice(0, 3) : ["Do not delay professional care if symptoms are severe or worsening."],
+    when_to_seek_care: problemItem ? problemItem.when_to_visit_doctor : ["Seek medical advice if symptoms are severe, persistent, or getting worse."],
+    emergency_warning: isEmergency ? "Possible life-threatening warning sign. Call India's emergency number 112 now; do not wait for this tool." : null,
+    follow_up_question: problemItem ? "Are any warning signs present, or are symptoms severe or getting worse?" : null,
     educational_guidance: isEmergency 
       ? "CRITICAL EMERGENCY ALERT: Immediate medical attention required. Call 112 in India now. Ambulance service 108 availability varies by location; use 112 if unsure. Alert someone nearby." 
       : guidance,
+    disclaimer: "Educational classification only. Not a diagnosis, clinical probability, or measure of injury severity.",
     alternatives: sorted.slice(1, 3).map(([c, val]) => ({
       category: c,
       confidence: Math.round((val / total) * 100)
@@ -1901,128 +2158,106 @@ function displayClassificationResult(result) {
 
   const language = result.display_language || currentLang;
   const copy = getClassifierCopy(language);
+  const labels = getClassifierResultCopy(language);
   const localizedProblem = getLocalizedClassifierProblem(result.predicted_category, language)
     || (result.matched_problem_id && getLocalizedProblems(language).find(problem => problem.id === result.matched_problem_id));
-  const categoryLabel = localizedProblem ? localizedProblem.title : result.predicted_category;
+  const issueLabel = result.issue || (localizedProblem ? localizedProblem.title : result.predicted_category) || labels.moreDetails;
+  const categoryLabel = result.category || result.predicted_category || labels.moreDetails;
+  const hasScore = result.confidence_score !== null && result.confidence_score !== undefined && Number.isFinite(Number(result.confidence_score));
+  const score = hasScore ? Math.max(0, Math.min(100, Math.round(Number(result.confidence_score)))) : 20;
+  const confidenceLabel = score >= 90 ? labels.high
+    : score >= 70 ? labels.good
+      : score >= 40 ? labels.uncertain : labels.insufficient;
+  const emergency = Boolean(result.is_emergency);
+  const theme = emergency
+    ? { panel: "bg-red-50 border-red-300", title: "text-red-950", badge: "text-red-700", score: "text-red-700", bar: "from-red-500 to-rose-700", section: "bg-red-50/70 border-red-100", icon: "text-red-600" }
+    : result.low_confidence
+      ? { panel: "bg-amber-50 border-amber-300", title: "text-amber-950", badge: "text-amber-800", score: "text-amber-700", bar: "from-amber-400 to-orange-500", section: "bg-amber-50/70 border-amber-100", icon: "text-amber-600" }
+      : { panel: "bg-white border-indigo-100", title: "text-slate-900", badge: "text-indigo-700", score: "text-indigo-700", bar: "from-indigo-500 to-brand-500", section: "bg-indigo-50/60 border-indigo-100", icon: "text-indigo-600" };
+  const renderList = (items, fallback) => {
+    const values = Array.isArray(items) ? items.filter(Boolean) : [];
+    if (!values.length) return `<p class="text-xs sm:text-sm text-slate-600">${escapeHtml(fallback)}</p>`;
+    return `<ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700">${values.map(item => `<li>${escapeHtml(String(item))}</li>`).join("")}</ul>`;
+  };
+  const recognized = Array.isArray(result.recognized_symptoms) ? result.recognized_symptoms : [];
+  const firstAidItems = Array.isArray(result.first_aid) && result.first_aid.length
+    ? result.first_aid
+    : (result.educational_guidance ? [result.educational_guidance] : []);
 
   box.classList.remove("hidden");
-
-  // Low confidence fallback handling (Required per Section 6)
-  if (result.low_confidence) {
-    box.innerHTML = `
-      <div class="p-6 rounded-3xl bg-amber-50 border-2 border-amber-300">
-        <div class="flex items-start gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl flex-shrink-0">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-          </div>
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-bold text-amber-800 uppercase tracking-wider">${escapeHtml(copy.resultTitle)}</span>
-            </div>
-            <h4 class="text-lg font-bold text-amber-950 mb-2">
-              ${escapeHtml(copy.inconclusiveTitle)}
-            </h4>
-            <p class="text-xs sm:text-sm text-amber-800 leading-relaxed mb-3">
-              ${escapeHtml(copy.inconclusiveBody)}
-            </p>
-            <div class="p-3 bg-white/80 rounded-xl text-xs text-slate-700">
-              <strong>${escapeHtml(copy.guidance)}:</strong> ${escapeHtml(copy.inconclusiveAction)}
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-    return;
-  }
-
-  // Critical Emergency Result
-  if (result.is_emergency) {
-    box.innerHTML = `
-      <div class="p-6 rounded-3xl bg-red-50 border-2 border-red-300">
-        <div class="flex items-start gap-4 mb-4">
-          <div class="w-14 h-14 rounded-2xl bg-red-600 text-white flex items-center justify-center text-2xl flex-shrink-0 animate-pulse">
-            <i class="fa-solid fa-truck-medical"></i>
-          </div>
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs font-bold text-red-700 uppercase tracking-wider">${escapeHtml(copy.emergencyTitle)}</span>
-            </div>
-            <h3 class="text-2xl font-black text-red-950">
-              ${escapeHtml(categoryLabel)}
-            </h3>
-          </div>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-red-200 mb-4 text-xs sm:text-sm text-red-900 leading-relaxed">
-          ${escapeHtml(result.educational_guidance || copy.emergencyBody)}
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="tel:112" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-md transition">
-            <i class="fa-solid fa-phone mr-1"></i> Dial 112 (National SOS)
-          </a>
-          <a href="tel:108" class="px-5 py-2.5 rounded-xl bg-red-800 hover:bg-red-900 text-white font-bold text-xs shadow-md transition">
-            <i class="fa-solid fa-ambulance mr-1"></i> Call 108 where available
-          </a>
-        </div>
-      </div>
-    `;
-    return;
-  }
-
-  // Standard Educational Match
   box.innerHTML = `
-    <div class="p-6 rounded-3xl bg-white border-2 border-indigo-100 shadow-md">
-      
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-100">
+    <div class="p-5 sm:p-6 rounded-3xl ${theme.panel} border-2 shadow-md" ${emergency ? 'role="alert" aria-live="assertive"' : 'aria-live="polite"'}>
+      ${emergency ? `
+        <div class="flex items-center gap-3 p-4 rounded-2xl bg-red-600 text-white mb-5">
+          <i class="fa-solid fa-truck-medical text-2xl animate-pulse" aria-hidden="true"></i>
+          <div>
+            <p class="font-black uppercase tracking-wide">${escapeHtml(labels.emergency)}</p>
+            <p class="text-sm">${escapeHtml(result.emergency_warning || copy.emergencyBody)}</p>
+          </div>
+        </div>
+      ` : ""}
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-200">
         <div>
-          <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">${escapeHtml(copy.resultTitle)}</span>
-          <h3 class="text-2xl font-black text-slate-900 mt-0.5">${escapeHtml(categoryLabel)}</h3>
+          <span class="text-xs font-bold ${theme.badge} uppercase tracking-wider">${escapeHtml(labels.healthIssue)}</span>
+          <h3 class="text-2xl font-black ${theme.title} mt-0.5">${escapeHtml(issueLabel)}</h3>
         </div>
         <div class="text-left sm:text-right">
-          <span class="text-xs font-bold text-slate-500">${escapeHtml(result.classification_method === "language-assisted" ? copy.languageMatch : copy.confidence)}</span>
-          ${result.confidence_score != null ? `<div class="text-xl font-black text-indigo-700">${escapeHtml(String(result.confidence_score))}/100</div>` : ""}
+          <span class="text-xs font-bold text-slate-500">${escapeHtml(labels.classificationConfidence)}</span>
+          <div class="text-xl font-black ${theme.score}">${score}/100</div>
+          <span class="text-xs font-semibold ${theme.badge}">${escapeHtml(confidenceLabel)}</span>
         </div>
       </div>
 
-      <!-- Animated Confidence Bar -->
-      ${result.confidence_score != null ? `<div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mb-5">
-        <div class="confidence-bar bg-gradient-to-r from-indigo-500 to-brand-500 h-full rounded-full" style="width: ${result.confidence_score}%"></div>
-      </div>` : ""}
+      <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mb-2" role="progressbar" aria-label="${escapeHtml(labels.classificationConfidence)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${score}">
+        <div class="confidence-bar bg-gradient-to-r ${theme.bar} h-full rounded-full" style="width: ${score}%"></div>
+      </div>
+      <p class="text-[11px] text-slate-500 mb-5">${escapeHtml(labels.scoreNote)}</p>
 
-      <!-- Educational Guidance Box -->
-      <div class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100 mb-5">
-        <h4 class="text-xs font-bold text-indigo-900 uppercase tracking-wide mb-1.5 flex items-center gap-1.5">
-          <i class="fa-solid fa-graduation-cap text-indigo-600"></i> ${escapeHtml(copy.guidance)}
-        </h4>
-        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-          ${escapeHtml(result.educational_guidance || "")}
-        </p>
+      <div class="grid sm:grid-cols-2 gap-3 mb-5">
+        <div class="p-3 rounded-xl bg-white/80 border border-slate-200">
+          <p class="text-[11px] font-bold text-slate-500 uppercase">${escapeHtml(labels.category)}</p>
+          <p class="text-sm font-semibold text-slate-800">${escapeHtml(categoryLabel)}</p>
+        </div>
+        <div class="p-3 rounded-xl bg-white/80 border border-slate-200">
+          <p class="text-[11px] font-bold text-slate-500 uppercase">${escapeHtml(labels.riskLevel)}</p>
+          <p class="text-sm font-semibold ${emergency ? "text-red-700" : "text-slate-800"}">${escapeHtml(result.risk_level || "Needs assessment; severity cannot be determined by this tool.")}</p>
+        </div>
       </div>
 
-      <!-- Alternative categories if present -->
-      ${result.alternatives && result.alternatives.length > 0 ? `
-        <div class="text-xs text-slate-500 mb-4">
-          <span class="font-semibold text-slate-700">${escapeHtml(copy.alternatives)} </span>
-          ${result.alternatives.map(a => {
-            const alternativeProblem = getLocalizedClassifierProblem(a.category, language);
-            const alternativeLabel = a.category === "Emergency / Urgent Medical Condition"
-              ? copy.emergencyTitle
-              : alternativeProblem ? alternativeProblem.title : a.category;
-            return `<span class="inline-block bg-slate-100 px-2 py-0.5 rounded-md mr-1.5">${escapeHtml(alternativeLabel)}</span>`;
-          }).join('')}
-        </div>
-      ` : ''}
-
-      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-        <div class="text-[11px] text-slate-400">
-          <i class="fa-solid fa-shield-halved text-emerald-500 mr-1"></i> ${escapeHtml(copy.disclaimer)}
-        </div>
-        <a href="#first-aid" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 underline">
-          Read Full Protocol &rarr;
-        </a>
+      <div class="space-y-4">
+        <section class="p-4 rounded-2xl ${theme.section} border">
+          <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wide mb-2">${escapeHtml(labels.recognizedSymptoms)}</h4>
+          ${renderList(recognized, labels.moreDetails)}
+        </section>
+        <section class="p-4 rounded-2xl ${theme.section} border">
+          <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wide mb-2">${escapeHtml(labels.firstAid)}</h4>
+          ${renderList(firstAidItems, "No specific first-aid steps can be selected until the issue is clearer.")}
+        </section>
+        <section class="p-4 rounded-2xl bg-white/80 border border-slate-200">
+          <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wide mb-2">${escapeHtml(labels.doNot)}</h4>
+          ${renderList(result.what_not_to_do, "Do not delay professional care if symptoms are severe or worsening.")}
+        </section>
+        <section class="p-4 rounded-2xl bg-white/80 border border-slate-200">
+          <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wide mb-2">${escapeHtml(labels.doctor)}</h4>
+          ${renderList(result.when_to_seek_care, "Seek medical advice if symptoms are severe, persistent, or getting worse. For an emergency in India, call 112.")}
+        </section>
+        ${result.follow_up_question ? `
+          <section class="p-4 rounded-2xl bg-amber-50 border border-amber-200" aria-live="polite">
+            <h4 class="text-xs font-bold text-amber-900 uppercase tracking-wide mb-1">${escapeHtml(labels.followUp)}</h4>
+            <p class="text-sm text-amber-950">${escapeHtml(result.follow_up_question)}</p>
+          </section>
+        ` : ""}
+        ${emergency ? `
+          <a href="tel:112" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-md transition">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i> ${escapeHtml(labels.call112)}
+          </a>
+        ` : ""}
       </div>
 
+      <div class="pt-3 mt-4 border-t border-slate-200 text-[11px] text-slate-500">
+        <i class="fa-solid fa-shield-halved ${theme.icon} mr-1"></i> ${escapeHtml(result.disclaimer || copy.disclaimer)}
+      </div>
     </div>
   `;
 }

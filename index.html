@@ -182,7 +182,7 @@
     </div>
 
     <!-- Mobile Dropdown Navigation -->
-    <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+    <div id="mobile-menu" class="xl:hidden hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-xl">
       <!-- Mobile Language Bar -->
       <div class="p-2.5 bg-slate-50 rounded-2xl border border-slate-200 mb-2">
         <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wide block mb-1.5 flex items-center gap-1">
@@ -284,7 +284,7 @@
                 type="text" 
                 id="search-input" 
                 placeholder="Search any health problem (e.g. burn, paper cut, fever, sprain, nosebleed)..."
-                class="w-full py-4 pl-2 pr-52 rounded-2xl text-slate-800 placeholder-slate-400 text-sm sm:text-base focus:outline-none"
+                class="w-full py-4 pl-2 pr-40 sm:pr-52 rounded-2xl text-slate-800 placeholder-slate-400 text-sm sm:text-base focus:outline-none"
                 autocomplete="off"
                 aria-controls="search-feedback"
                 aria-expanded="false"
@@ -919,7 +919,7 @@
           <div class="flex items-start gap-3 p-4 bg-blue-50 border border-blue-200 rounded-2xl mb-6">
             <i class="fa-solid fa-circle-info text-blue-600 text-lg mt-0.5"></i>
             <div class="text-xs sm:text-sm text-blue-800 leading-relaxed">
-              <strong>ML Model Demonstration:</strong> Combines a TF-IDF classifier with symptom-language matching for English, Hindi, Telugu, Tamil, Kannada, and common Romanized phrases or misspellings. It provides educational category guidance and does NOT diagnose diseases or prescribe medicine.
+              <strong>Educational health-issue classifier:</strong> Combines the existing text model with multilingual symptom and synonym matching, common spelling variations, and emergency-first warning checks for a broader range of health concerns. Describe symptoms in English, Hindi, Telugu, Tamil, or Kannada. The score reflects text classification only, not medical probability, diagnosis, or injury severity; unclear descriptions prompt follow-up questions.
             </div>
           </div>
 
@@ -970,6 +970,12 @@
                 </button>
                 <button type="button" onclick="setAiExample('Crushing chest pain radiating to left arm and gasping for breath')" class="text-xs bg-red-50 border border-red-200 hover:border-red-400 text-red-700 px-2.5 py-1 rounded-lg transition">
                   🚨 Chest Pain (Emergency)
+                </button>
+                <button type="button" onclick="setAiExample('My finger is bleeding heavily and the bleeding will not stop')" class="text-xs bg-red-50 border border-red-200 hover:border-red-400 text-red-700 px-2.5 py-1 rounded-lg transition">
+                  🚨 Heavy Bleeding (Emergency)
+                </button>
+                <button type="button" onclick="setAiExample('My eye is irritated and itchy')" class="text-xs bg-white border border-slate-200 hover:border-indigo-300 text-slate-700 px-2.5 py-1 rounded-lg transition">
+                  👁️ Eye Irritation
                 </button>
                 <button type="button" onclick="setAiExample('xyz qwe 123 obscure words with no medical relevance')" class="text-xs bg-slate-100 border border-slate-200 text-slate-500 px-2.5 py-1 rounded-lg transition">
                   ❓ Ambiguous Test

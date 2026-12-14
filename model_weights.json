@@ -1,0 +1,98 @@
+{
+  "classes": [
+    "Cuts and Wounds",
+    "Emergency / Urgent Medical Condition",
+    "Fever",
+    "Headache",
+    "Insect Bites",
+    "Mild Diarrhoea",
+    "Minor Burns",
+    "Nosebleeds",
+    "Sprains"
+  ],
+  "categories": [
+    "Cuts and Wounds",
+    "Emergency / Urgent Medical Condition",
+    "Fever",
+    "Headache",
+    "Insect Bites",
+    "Mild Diarrhoea",
+    "Minor Burns",
+    "Nosebleeds",
+    "Sprains"
+  ],
+  "metadata": {
+    "Minor Burns": {
+      "severity_default": "Mild",
+      "guidance": "Cool the burn area under cool running tap water for 15-20 minutes. Do NOT use ice, butter, or toothpaste. Cover loosely with clean, non-stick dressing.",
+      "icon": "fire",
+      "badge": "Thermal Care",
+      "color": "amber",
+      "emergency": false
+    },
+    "Cuts and Wounds": {
+      "severity_default": "Mild",
+      "guidance": "Apply direct pressure with a clean cloth for 3-5 minutes to stop bleeding. Wash wound thoroughly with mild soap and clean running water. Apply antiseptic ointment and a sterile bandage.",
+      "icon": "band-aid",
+      "badge": "Wound Care",
+      "color": "teal",
+      "emergency": false
+    },
+    "Nosebleeds": {
+      "severity_default": "Mild",
+      "guidance": "Sit upright and lean slightly forward. Pinch the soft part of your nose firmly for 10-15 minutes without releasing. Breathe through your mouth. Avoid tilting your head back.",
+      "icon": "tint",
+      "badge": "Epistaxis Care",
+      "color": "rose",
+      "emergency": false
+    },
+    "Fever": {
+      "severity_default": "Mild to Moderate",
+      "guidance": "Rest in a well-ventilated room. Maintain optimal hydration with clean water, coconut water, or ORS. Wear light cotton clothing. Monitor body temperature regularly with a thermometer.",
+      "icon": "thermometer-half",
+      "badge": "Febrile Care",
+      "color": "orange",
+      "emergency": false
+    },
+    "Headache": {
+      "severity_default": "Mild",
+      "guidance": "Drink 1-2 glasses of water immediately. Rest in a dark, quiet room away from screens and bright lights. Apply a cool, damp cloth to forehead or temples. Practice gentle neck relaxation.",
+      "icon": "brain",
+      "badge": "Cephalea Care",
+      "color": "emerald",
+      "emergency": false
+    },
+    "Sprains": {
+      "severity_default": "Mild to Moderate",
+      "guidance": "Follow the R.I.C.E. protocol: Rest the injured joint, Ice (cold pack wrapped in a towel for 15-20 minutes), Compress lightly with an elastic bandage, and Elevate the limb above heart level.",
+      "icon": "bone",
+      "badge": "Musculoskeletal",
+      "color": "emerald",
+      "emergency": false
+    },
+    "Insect Bites": {
+      "severity_default": "Mild",
+      "guidance": "Wash the bite area with soap and water. Apply a cold compress or ice pack wrapped in cloth to reduce swelling and itching. Apply calamine lotion. Avoid scratching to prevent secondary infection.",
+      "icon": "bug",
+      "badge": "Arthropod Care",
+      "color": "teal",
+      "emergency": false
+    },
+    "Mild Diarrhoea": {
+      "severity_default": "Mild",
+      "guidance": "Prioritize oral rehydration! Sip Oral Rehydration Salts (ORS) solution regularly after each loose stool. Eat bland foods (khichdi, curd rice, bananas). Avoid oily, spicy food and caffeine.",
+      "icon": "water",
+      "badge": "Gastro Care",
+      "color": "cyan",
+      "emergency": false
+    },
+    "Emergency / Urgent Medical Condition": {
+      "severity_default": "Critical",
+      "guidance": "CRITICAL EMERGENCY ALERT: Immediate medical attention required. Call 112 in India now. Ambulance service 108 availability varies by location; use 112 if unsure. Notify someone nearby.",
+      "icon": "exclamation-triangle",
+      "badge": "Immediate ER",
+      "color": "red",
+      "emergency": true
+    }
+  }
+}

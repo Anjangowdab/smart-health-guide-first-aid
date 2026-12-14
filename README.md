@@ -41,14 +41,11 @@ Detailed cards with symptoms, numbered immediate steps, "Things to AVOID", warni
 
 ### C. AI-Based Symptom Classification (Machine Learning)
 - Trained on `dataset.csv` with 77 example descriptions across eight guide categories and emergency red flags; the dataset is not clinically validated.
-- Combines **TF-IDF classification** with language-aware symptom matching for English, Hindi, Telugu, Tamil, Kannada, common Romanized phrases, and frequent English misspellings.
-- Reuses the selected language's first-aid guidance when a symptom is recognized; emergency phrases are prioritized, and unclear descriptions receive a localized prompt to rephrase.
+- Combines the existing **TF-IDF model** with a local multilingual symptom/synonym rule layer and typo-tolerant English matching for English, Hindi, Telugu, Tamil, and Kannada. It covers the eight first-aid guides plus common digestive, respiratory, eye, ear, dental, skin, fracture, animal-bite, and other injury concerns.
+- Checks emergency warning signs before model scoring and displays a prominent red alert with India's **112** number when a warning phrase is recognized.
+- Shows the identified issue, category, risk caveat, recognized phrases, possible first aid, actions to avoid, and when to seek medical care. Unclear descriptions receive a follow-up question rather than an invented diagnosis.
+- Shows a **classification match score out of 100** with confidence labels. This heuristic/model score is not a clinical probability, diagnosis, or severity assessment; a high score never means an injury is harmless.
 - Provides microphone input for both health-guide search and symptom classification. Speech recognition uses the browser's speech service and its privacy settings; typing remains available.
-- Displays:
-  - Predicted First-Aid Category
-  - Uncalibrated model match score (not a clinical probability)
-  - Secondary considerations and educational guidance
-  - **Low-Score Fallback:** When a description is unclear, it asks for a simpler rephrasing and suggests contacting campus health support.
 
 ### D. Emergency Assistance Section (India)
 - Prominent pulsing high-priority red alert banner.
@@ -74,8 +71,9 @@ IDT PROJECT/
 ├── style.css           # Healthcare theme, responsive styling, print stylesheets
 ├── script.js           # Client-side decision tree, in-browser ML inference & DOM controller
 ├── dataset.csv         # Symptom dataset for 8 minor categories + emergency red flags
-├── model.py            # Python ML pipeline with Scikit-learn, Pandas, TF-IDF, Logistic Regression
+├── model.py            # TF-IDF model, multilingual issue matching, emergency-first classifier
 ├── app.py              # Python Flask REST API server serving guides, triage, and ML endpoints
+├── test_health_classifier.py # Focused multilingual, confidence, and emergency-safety tests
 ├── serve.js            # Node.js lightweight static server for instant local launch
 ├── requirements.txt    # Python dependencies (flask, pandas, scikit-learn, numpy)
 └── README.md           # Complete project documentation
@@ -99,8 +97,12 @@ Then open: [http://127.0.0.1:5000](http://127.0.0.1:5000)
 
 On Windows, run `.\start-website.ps1` to start the backend if needed, verify the API/database health check, and open the website in your browser. Run the launcher again whenever you want to reopen the website; it reuses a healthy backend instead of starting another one. If Python dependencies are unavailable, install them first with `pip install -r requirements.txt`.
 
+In VS Code, select **Terminal > Run Task > Run Smart Health Guide** to launch it with the project settings.
+
+Run the classifier and public-route tests with `python -m unittest -v test_health_classifier test_app_routes`.
+
 ### Public Deployment: Render
-The included `render.yaml` configures the Flask app and its `/api/health` check. Push this project to a public GitHub repository, then create a new Render Blueprint from that repository. Render will build and deploy the app and provide an HTTPS URL for mobile and desktop browsers.
+The included `render.yaml` configures the Flask app, its `gunicorn app:app --bind 0.0.0.0:$PORT` start command, and its `/api/health` check. Flask serves only the required frontend assets; backend source and local data files are not public assets. For an existing Render service, confirm that it is connected to this repository's `main` branch and that automatic deploys are enabled. Push changes to `main` to trigger a deploy; if automatic deploys are disabled, use **Manual Deploy > Deploy latest commit** on the existing service. After deployment, verify the service's `/api/health` endpoint reports `status: online` and that the homepage reports a connected guide catalogue. Do not create another Render service for this project.
 
 ### Offline Preview
 Opening `index.html` directly or running `node serve.js` on port 3000 supports the built-in guide catalogue and browser-side tools, but does **not** connect to Flask or SQLite. The page displays an offline status in this mode. Use the Flask address above for the connected website.
